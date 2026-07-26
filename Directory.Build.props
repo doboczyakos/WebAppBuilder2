@@ -1,0 +1,8 @@
+<Project>
+  <!-- Common properties which automatically applies to all project files without manual import (since MSBuild 15) -->
+  <!-- https://docs.microsoft.com/en-us/visualstudio/msbuild/customize-your-build -->
+  <PropertyGroup>
+    <WarningsNotAsErrors>NU1900</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

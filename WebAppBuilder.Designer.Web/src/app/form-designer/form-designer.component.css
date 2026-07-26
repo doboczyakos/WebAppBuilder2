@@ -1,0 +1,53 @@
+nav.fixed-top {
+    z-index: 1;
+}
+.below-fixed-navbar {
+    padding-top: 3rem;
+}
+
+a.disabled {
+    cursor: default;
+}
+
+.row.designer {
+    margin-top: 0;
+    min-height: 600px;
+}
+
+.row.designer .position-fixed {
+    height: 600px;
+    overflow: auto;
+}
+
+.form-control.form-textarea {
+    height: 80px;
+}
+
+.radio-group {
+    min-height: 2.25em;
+}
+
+.drag {
+    cursor: grab;
+}
+.drop:active {
+    cursor: grabbing;
+}
+.drag-placeholder {
+    background-color: #ddd;
+}
+.drag-placeholder .form-control {
+    background-color: #eee;   
+}
+.form-check .form-check-input[type=checkbox] {
+    height: 2em;
+    width: 2em;
+}
+
+.form-operation-remove {
+    width: 24px;
+    height: 24px;
+    line-height: 1;
+    z-index: 1;
+    border-radius: 50%;
+}

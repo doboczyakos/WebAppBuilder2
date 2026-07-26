@@ -1,0 +1,186 @@
+<nav class="navbar navbar-expand-lg navbar-light fixed-top bg-light pb-0">
+    <div class="container-fluid below-fixed-navbar">
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="nav nav-tabs w-100">
+                <li class="nav-item me-3" *ngFor="let project of projects">
+                    <a class="nav-link" [ngClass]="{ 'active': selectedProject?.id == project.id }" href="#"
+                        (click)="projectSelected(project.id)">{{project.name}}</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container below-fixed-navbar" *ngIf="isInErrorState">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <strong>Error:</strong> Something went wrong! Please try again later.
+    </div>
+</div>
+
+<div class="container-fluid" *ngIf="selectedProject" [ngClass]="{ 'below-fixed-navbar': !isInErrorState }">
+    <div class="row designer" cdkDropListGroup>
+        <div class="col-2 border border-secondary-subtle rounded-1 position-fixed pt-3">
+            <div *ngIf="viewModels">
+                <button class="btn btn-sm btn-success ms-3 mb-3" (click)="addNewViewModel()" [disabled]="selectedViewModel && hasViewModelChanges()">+ ViewModel</button>
+                <ul class="nav nav-tabs flex-column">
+                    <li class="nav-item">
+                        <div class="row" *ngFor="let viewModel of viewModels">
+                            <div class="col-10">
+                                <a class="nav-link" [ngClass]="{ 'active': selectedViewModel?.name == viewModel }" href="#" (click)="viewModelSelected(viewModel)"><small><small>{{viewModel}}</small></small></a>
+                            </div>
+                            <div class="col-2 pt-2">
+                                <a href="#" (click)="saveViewModel()" *ngIf="hasViewModelChanges(viewModel)" [ngClass]="{ 'disabled': !isSelectedFieldFormValid() }">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" [attr.fill]="isSelectedFieldFormValid() ? '#4444AA' : '#AAAAAA'"
+                                        class="bi bi-floppy" viewBox="0 0 16 16">
+                                        <path d="M11 2H9v3h2z"></path>
+                                        <path d="M1.5 0h11.586a1.5 1.5 0 0 1 1.06.44l1.415 1.414A1.5 1.5 0 0 1 16 2.914V14.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13A1.5 1.5 0 0 1 1.5 0M1 1.5v13a.5.5 0 0 0 .5.5H2v-4.5A1.5 1.5 0 0 1 3.5 9h9a1.5 1.5 0 0 1 1.5 1.5V15h.5a.5.5 0 0 0 .5-.5V2.914a.5.5 0 0 0-.146-.353l-1.415-1.415A.5.5 0 0 0 13.086 1H13v4.5A1.5 1.5 0 0 1 11.5 7h-7A1.5 1.5 0 0 1 3 5.5V1H1.5a.5.5 0 0 0-.5.5m3 4a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V1H4zM3 15h10v-4.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-2 offset-2 border border-secondary-subtle rounded-1 overflow-hidden position-fixed" cdkDropList [cdkDropListEnterPredicate]="noDropPredicate">
+            @if (selectedViewModel) {
+                <div *ngFor="let controlType of ControlTypes.concat('ComplexType')" class="row mt-3 drag" cdkDrag [cdkDragData]="controlType">
+                    <div class="col-2 toolbox-{{controlType}}"><fa-icon *ngIf="getToolboxIcon(controlType)" [icon]="getToolboxIcon(controlType)!"></fa-icon></div>
+                    <div class="col-10">{{controlType}}</div>
+                </div>
+            }
+        </div>
+        <div class="col-5 offset-4 border border-secondary-subtle rounded-1">
+            <div class="form-group mt-4" *ngIf="selectedViewModel">
+                <input type="text" class="form-control" [(ngModel)]="selectedViewModel.title" (focus)="elementfocused($event.currentTarget)" />
+            </div>
+            <div class="pb-4 h-100" *ngIf="selectedViewModel">
+                <div class="pt-4 drop" cdkDropList (cdkDropListDropped)="dropField($event)">
+                @for (field of selectedViewModel.fields; track field) {
+                    <div class="card mt-1 drag" cdkDrag [ngClass]="{ 'border border-dark border-2': selectedField == field }" (click)="field.type.complexType ? { } : fieldSelected(field)">
+                        <div class="card mt-1 drag-placeholder" *cdkDragPlaceholder>
+                            <div class="card-header">&nbsp;</div>
+                            <div class="card-body"><label>&nbsp;</label><span class="form-control">&nbsp;</span></div>
+                        </div>
+                        <div class="card-header d-flex align-items-center" (click)="fieldSelected(field)">
+                            <span>{{field.name}}</span>
+                            <div class="ms-auto d-flex">
+                                <button class="btn btn-sm btn-success" *ngIf="field.type.complexType" (click)="addFieldTo(field.type.complexType)"><fa-icon [icon]="faPlus"></fa-icon></button>
+                                <button class="btn btn-sm btn-danger ms-2" (click)="removeField(field)"><fa-icon [icon]="faX"></fa-icon></button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <label>{{field.defaultLabel}}</label>
+                            <ng-template #fieldTemplate let-field="field" let-containingComplexType="containingComplexType">
+                                <div class="mt-1" (click)="fieldSelected(field, containingComplexType)">
+                                    <div class="input-group" *ngIf="field.type.controlType && isFormControl(field.type.controlType)">
+                                        <span class="form-control" [ngClass]="{ 'form-textarea': controlTypeEquals(field.type.controlType, ControlType.TextArea), 'border border-dark border-2': containingComplexType && selectedField == field }">{{controlTypeEquals(field.type.controlType, ControlType.Password) ? "********" : "&nbsp;"}}</span>
+                                        <span class="input-group-text" *ngIf="getIcon(field.type.controlType)"><fa-icon [icon]="getIcon(field.type.controlType)!"></fa-icon></span>
+                                    </div>
+                                    <div class="form-check" *ngIf="field.type.controlType && controlTypeEquals(field.type.controlType, ControlType.CheckBox)">
+                                        <input class="form-check-input form-check-input" type="checkbox" checked="checked" onclick="return false;" [ngClass]="{ 'border border-dark border-2': containingComplexType && selectedField == field }" />
+                                    </div>
+                                    <span class="form-select" *ngIf="field.type.controlType && controlTypeEquals(field.type.controlType, ControlType.DropDownList)" [ngClass]="{ 'border border-dark border-2': containingComplexType && selectedField == field }">&nbsp;</span>
+                                    <div class="input-group radio-group" *ngIf="field.type.controlType && controlTypeEquals(field.type.controlType, ControlType.RadioButtons)" [ngClass]="{ 'border border-dark border-2 rounded': containingComplexType && selectedField == field }">
+                                        <div class="form-check form-check-inline" *ngFor="let option of field.properties.options">
+                                            <input class="form-check-input" type="radio" name="inlineRadioOptions" onclick="return false;">
+                                            <label class="form-check-label">{{option}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                            <ng-container *ngTemplateOutlet="fieldTemplate; context: { field: field }"></ng-container>
+                            <div *ngIf="field.type.complexType">
+                                <div class="row" *ngFor="let complexTypefield of field.type.complexType.fields">
+                                    <div class="col-11">
+                                        <ng-container *ngTemplateOutlet="fieldTemplate; context: { field: complexTypefield, containingComplexType: field.type.complexType }"></ng-container>
+                                    </div>
+                                    <div class="col-1 mt-2">
+                                        <button class="btn btn-sm btn-danger" (click)="removeField(complexTypefield, field.type.complexType)"><fa-icon [icon]="faX"></fa-icon></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                </div>
+                <div class="card mt-1" *ngIf="selectedViewModel">
+                    <div class="card-header d-flex align-items-center">
+                        <span>Operations</span>
+                        <button class="btn btn-sm btn-success ms-auto" (click)="addFormOperation()"><fa-icon [icon]="faPlus"></fa-icon></button>
+                    </div>
+                    <div class="card-body">
+                        @for (operation of selectedViewModel.operations; track operation) {
+                            <div class="position-relative d-inline-block">
+                                <button type="button" class="btn {{getButtonClass(operation)}} me-2" (click)="formOperationSelected(operation)">[{{operation.name}}] {{operation.defaultLabel}}</button>
+                                <button  type="button" class="btn btn-danger position-absolute top-0 end-0 translate-middle-y p-0 form-operation-remove" (click)="removeFormOperation(operation)"><fa-icon [icon]="faX"></fa-icon></button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-3 border border-secondary-subtle rounded-1 position-fixed end-0">
+            <form #selectedFieldForm="ngForm" class="pt-4 pb-4" *ngIf="selectedField">
+                <div class="form-group mt-3">
+                    <label>Property name</label>
+                    <input name="selectedField.name" #nameInput="ngModel" type="text" class="form-control" [ngClass]="{ 'is-invalid': nameInput.invalid }" [(ngModel)]="selectedField.name" required maxlength="100" />
+                </div>
+                <div class="form-group mt-3" *ngIf="!this.selectedComplexType">
+                    <label>Label</label>
+                    <input name="selectedField.defaultLabel" type="text" class="form-control" [(ngModel)]="selectedField.defaultLabel" maxlength="100" />
+                </div>
+                <div class="form-group mt-3" *ngIf="selectedField.type.controlType">
+                    <label>Control type</label>
+                    <select name="selectedField.type" class="form-select" [(ngModel)]="selectedField.type.controlType">
+                        <option *ngFor="let controlType of ControlTypes" [value]="controlType">{{controlType}}</option>
+                    </select>
+                </div>
+                <div class="form-group mt-3" *ngIf="selectedField.type.complexType">
+                    <label>Complex type name</label>
+                    <input name="selectedField.type.complexType.name" #complexTypeInput="ngModel" type="text" class="form-control" [ngClass]="{ 'is-invalid': complexTypeInput.invalid }" [(ngModel)]="selectedField.type.complexType.name" required maxlength="100" />
+                </div>                
+                <hr />
+                <div class="form-group mt-3" *ngIf="selectedField.type.controlType && controlTypeEquals(selectedField.type.controlType, ControlType.DateTime)">
+                    <label>DateTime type</label>
+                    <select name="selectedField.properties.dateTimeType" class="form-select" [(ngModel)]="selectedField.properties.dateTimeType">
+                        <option *ngFor="let dateTimeType of DateTimeTypes" [value]="dateTimeType">{{dateTimeType}}</option>
+                    </select>
+                </div>
+                <div class="form-group mt-3" *ngIf="selectedField.type.controlType && controlTypeEquals(selectedField.type.controlType, ControlType.NumericTextBox)">
+                    <label>Number type</label>
+                    <select name="selectedField.properties.numberType" class="form-select" [(ngModel)]="selectedField.properties.numberType">
+                        <option *ngFor="let numberType of NumberTypes" [value]="numberType">{{numberType}}</option>
+                    </select>
+                </div>
+                <div class="form-group mt-3" *ngIf="selectedField.type.controlType && (controlTypeEquals(selectedField.type.controlType, ControlType.DropDownList) || controlTypeEquals(selectedField.type.controlType, ControlType.RadioButtons))">
+                    <label>Options</label>
+                    <textarea name="selectedField.properties.options" class="form-control overflow-hidden"
+                        (keydown)="tryExpandTextarea($event.currentTarget, $event.keyCode)"
+                        (keyup)="resizeTextAreaToContent($event.currentTarget); bindPropertiesOptions($event.currentTarget)"
+                        #propertiesOptionsTextarea [ngModel]="selectedField.properties.options?.join('\r\n')"></textarea>
+                </div>
+            </form>
+            <form #selectedFormOperationForm="ngForm" class="pt-4 pb-4" *ngIf="selectedFormOperation">
+                <div class="form-group mt-3" *ngIf="selectedFormOperation.operation">
+                    <label>Operation</label>
+                    <select name="selectedFormOperation.operation" class="form-select" [(ngModel)]="selectedFormOperation.operation">
+                        <option *ngFor="let operation of Operations" [value]="operation">{{operation}}</option>
+                    </select>
+                </div>
+                <div class="form-group mt-3" *ngIf="isFormOperationNameEditable(selectedFormOperation)">
+                    <label>Operation name</label>
+                    <input name="selectedFormOperation.name" #formOperationNameInput="ngModel" type="text" class="form-control" [ngClass]="{ 'is-invalid': formOperationNameInput.invalid }" [(ngModel)]="selectedFormOperation.name" required maxlength="100" />
+                </div>
+                <div class="form-group mt-3">
+                    <label>Text</label>
+                    <input name="selectedFormOperation.defaultLabel" type="text" class="form-control" [(ngModel)]="selectedFormOperation.defaultLabel" maxlength="100" />
+                </div>
+                <div class="form-group mt-3">
+                    <label>Confirmation message</label>
+                    <input name="selectedFormOperation.confirmationMessage" type="text" class="form-control" [(ngModel)]="selectedFormOperation.confirmationMessage" maxlength="200" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+@import '@angular/cdk/overlay-prebuilt.css';
+
+body {
+    padding-top: 3.5rem;
+}
+
+nav.fixed-top {
+    z-index: 2;
+}
+
+ul.nav-tabs li a.nav-link {
+    color: #888888;
+}
+
+.login-dialog {
+    height: 80%;
+    width: 100%;
+}

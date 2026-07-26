@@ -1,0 +1,6 @@
+@WebAppBuilder.Designer.API_HostAddress = http://localhost:5197
+
+GET {{WebAppBuilder.Designer.API_HostAddress}}/parse/
+Accept: application/json
+
+###

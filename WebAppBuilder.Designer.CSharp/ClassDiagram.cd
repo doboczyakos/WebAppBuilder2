@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="WebAppBuilder.Designer.CSharp.Domain.BuiltInTypeDefinition">
+    <Position X="0.5" Y="2.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAACAAAAAA=</HashCode>
+      <FileName>Domain\BuiltInTypeDefinition.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WebAppBuilder.Designer.CSharp.Domain.ClassDefinition">
+    <Position X="6" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAEAACAAAAAAAAAAAAAAAAAAAAAAACAAA=</HashCode>
+      <FileName>Domain\ClassDefinition.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WebAppBuilder.Designer.CSharp.Domain.EnumDefinition">
+    <Position X="2.5" Y="4.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAEAAAAAAA=</HashCode>
+      <FileName>Domain\EnumDefinition.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WebAppBuilder.Designer.CSharp.Domain.TypeDefinition">
+    <Position X="3.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Domain\TypeDefinition.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WebAppBuilder.Designer.CSharp.Domain.ViewModelDefinition">
+    <Position X="4.5" Y="6" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Domain\ViewModelDefinition.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WebAppBuilder.Designer.CSharp.Domain.OperationTypeDefinition" Collapsed="true">
+    <Position X="8.25" Y="2.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Domain\OperationTypeDefinition.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WebAppBuilder.Designer.CSharp.Domain.ComplexTypeDefinition" Collapsed="true">
+    <Position X="7.25" Y="6" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Domain\ComplexTypeDefinition.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WebAppBuilder.Designer.CSharp.Domain.EnumTypeDefinition">
+    <Position X="2.5" Y="2.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Domain\EnumDefinition.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

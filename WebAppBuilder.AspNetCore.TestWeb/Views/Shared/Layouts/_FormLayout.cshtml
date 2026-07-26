@@ -1,0 +1,16 @@
+﻿@{
+    this.Layout = ViewData.MainLayout;
+}
+
+<h2>@ViewData.FormTitle</h2>
+
+@using (Html.BeginClientSideDataBoundForm())
+{
+    @RenderBody()
+
+    <div class="form-group row mt-4">
+        <div class="col-sm-8">
+            @Html.FormButtons()
+        </div>
+    </div>
+}
