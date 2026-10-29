@@ -48,9 +48,9 @@ export class LoginComponent implements OnInit {
     this.authService.login(this.f["username"].value, this.f["password"].value)
       .pipe(first())
       .subscribe({
-        next: () => {
+        next: user => {
           if (this.dialogRef) {
-            this.dialogRef.close();
+            this.dialogRef.close(user);
           } else {
             const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
             this.router.navigateByUrl(returnUrl);
