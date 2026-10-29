@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using WebAppBuilder.Designer.Core.SourceCode;
+using WebAppBuilder.Designer.Core.SourceCode.ViewModels;
 using WebAppBuilder.Designer.Core.UserManagement;
 
 namespace WebAppBuilder.Designer.Core

@@ -7,6 +7,8 @@ using Microsoft.Extensions.Options;
 using WebAppBuilder.Designer.Core.UserManagement;
 using WebAppBuilder.Designer.Core.UserManagement.Model;
 using WebAppBuilder.Designer.CSharp.Parsing;
+using WebAppBuilder.Designer.CSharp.Domain;
+using WebAppBuilder.Designer.Core.SourceCode.ViewModels;
 
 namespace WebAppBuilder.Designer.Core.SourceCode
 {

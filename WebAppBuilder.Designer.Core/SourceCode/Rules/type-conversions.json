@@ -1,0 +1,283 @@
+{
+  "numeric": [
+    "SByte",
+    "Byte",
+    "Int16",
+    "UInt16",
+    "Int32",
+    "UInt32",
+    "Int64",
+    "UInt64",
+    "Single",
+    "Double",
+    "Decimal"
+  ],
+  "integer": [
+    "SByte",
+    "Byte",
+    "Int16",
+    "UInt16",
+    "Int32",
+    "UInt32",
+    "Int64",
+    "UInt64"
+  ],
+  "limits": {
+    "SByte": [-128, 127],
+    "Byte": [0, 255],
+    "Int16": [-32768, 32767],
+    "UInt16": [0, 65535],
+    "Int32": [-2147483648, 2147483647],
+    "UInt32": [0, 4294967295]
+  },
+  "ordered": [
+    "Char",
+    "DateTime",
+    "DateTimeOffset",
+    "TimeSpan"
+  ],
+  "widening": {
+    "SByte": [
+      "Int16",
+      "Int32",
+      "Int64",
+      "Single",
+      "Double",
+      "Decimal"
+    ],
+    "Byte": [
+      "Int16",
+      "UInt16",
+      "Int32",
+      "UInt32",
+      "Int64",
+      "UInt64",
+      "Single",
+      "Double",
+      "Decimal"
+    ],
+    "Int16": [
+      "Int32",
+      "Int64",
+      "Single",
+      "Double",
+      "Decimal"
+    ],
+    "UInt16": [
+      "Int32",
+      "UInt32",
+      "Int64",
+      "UInt64",
+      "Single",
+      "Double",
+      "Decimal"
+    ],
+    "Int32": [
+      "Int64",
+      "Single",
+      "Double",
+      "Decimal"
+    ],
+    "UInt32": [
+      "Int64",
+      "UInt64",
+      "Single",
+      "Double",
+      "Decimal"
+    ],
+    "Int64": [
+      "Single",
+      "Double",
+      "Decimal"
+    ],
+    "UInt64": [
+      "Single",
+      "Double",
+      "Decimal"
+    ],
+    "Single": [
+      "Double"
+    ],
+    "Double": [],
+    "Decimal": []
+  },
+  "binaryNumeric": {
+    "SByte|SByte": "Int32",
+    "SByte|Byte": "Int32",
+    "SByte|Int16": "Int32",
+    "SByte|UInt16": "Int32",
+    "SByte|Int32": "Int32",
+    "SByte|UInt32": "Int64",
+    "SByte|Int64": "Int64",
+    "SByte|Single": "Single",
+    "SByte|Double": "Double",
+    "SByte|Decimal": "Decimal",
+    "Byte|SByte": "Int32",
+    "Byte|Byte": "Int32",
+    "Byte|Int16": "Int32",
+    "Byte|UInt16": "Int32",
+    "Byte|Int32": "Int32",
+    "Byte|UInt32": "UInt32",
+    "Byte|Int64": "Int64",
+    "Byte|UInt64": "UInt64",
+    "Byte|Single": "Single",
+    "Byte|Double": "Double",
+    "Byte|Decimal": "Decimal",
+    "Int16|SByte": "Int32",
+    "Int16|Byte": "Int32",
+    "Int16|Int16": "Int32",
+    "Int16|UInt16": "Int32",
+    "Int16|Int32": "Int32",
+    "Int16|UInt32": "Int64",
+    "Int16|Int64": "Int64",
+    "Int16|Single": "Single",
+    "Int16|Double": "Double",
+    "Int16|Decimal": "Decimal",
+    "UInt16|SByte": "Int32",
+    "UInt16|Byte": "Int32",
+    "UInt16|Int16": "Int32",
+    "UInt16|UInt16": "Int32",
+    "UInt16|Int32": "Int32",
+    "UInt16|UInt32": "UInt32",
+    "UInt16|Int64": "Int64",
+    "UInt16|UInt64": "UInt64",
+    "UInt16|Single": "Single",
+    "UInt16|Double": "Double",
+    "UInt16|Decimal": "Decimal",
+    "Int32|SByte": "Int32",
+    "Int32|Byte": "Int32",
+    "Int32|Int16": "Int32",
+    "Int32|UInt16": "Int32",
+    "Int32|Int32": "Int32",
+    "Int32|UInt32": "Int64",
+    "Int32|Int64": "Int64",
+    "Int32|Single": "Single",
+    "Int32|Double": "Double",
+    "Int32|Decimal": "Decimal",
+    "UInt32|SByte": "Int64",
+    "UInt32|Byte": "UInt32",
+    "UInt32|Int16": "Int64",
+    "UInt32|UInt16": "UInt32",
+    "UInt32|Int32": "Int64",
+    "UInt32|UInt32": "UInt32",
+    "UInt32|Int64": "Int64",
+    "UInt32|UInt64": "UInt64",
+    "UInt32|Single": "Single",
+    "UInt32|Double": "Double",
+    "UInt32|Decimal": "Decimal",
+    "Int64|SByte": "Int64",
+    "Int64|Byte": "Int64",
+    "Int64|Int16": "Int64",
+    "Int64|UInt16": "Int64",
+    "Int64|Int32": "Int64",
+    "Int64|UInt32": "Int64",
+    "Int64|Int64": "Int64",
+    "Int64|Single": "Single",
+    "Int64|Double": "Double",
+    "Int64|Decimal": "Decimal",
+    "UInt64|Byte": "UInt64",
+    "UInt64|UInt16": "UInt64",
+    "UInt64|UInt32": "UInt64",
+    "UInt64|UInt64": "UInt64",
+    "UInt64|Single": "Single",
+    "UInt64|Double": "Double",
+    "UInt64|Decimal": "Decimal",
+    "Single|SByte": "Single",
+    "Single|Byte": "Single",
+    "Single|Int16": "Single",
+    "Single|UInt16": "Single",
+    "Single|Int32": "Single",
+    "Single|UInt32": "Single",
+    "Single|Int64": "Single",
+    "Single|UInt64": "Single",
+    "Single|Single": "Single",
+    "Single|Double": "Double",
+    "Double|SByte": "Double",
+    "Double|Byte": "Double",
+    "Double|Int16": "Double",
+    "Double|UInt16": "Double",
+    "Double|Int32": "Double",
+    "Double|UInt32": "Double",
+    "Double|Int64": "Double",
+    "Double|UInt64": "Double",
+    "Double|Single": "Double",
+    "Double|Double": "Double",
+    "Decimal|SByte": "Decimal",
+    "Decimal|Byte": "Decimal",
+    "Decimal|Int16": "Decimal",
+    "Decimal|UInt16": "Decimal",
+    "Decimal|Int32": "Decimal",
+    "Decimal|UInt32": "Decimal",
+    "Decimal|Int64": "Decimal",
+    "Decimal|UInt64": "Decimal",
+    "Decimal|Decimal": "Decimal"
+  },
+  "promotion": {
+    "SByte": "Int32",
+    "Byte": "Int32",
+    "Int16": "Int32",
+    "UInt16": "Int32",
+    "Int32": "Int32",
+    "UInt32": "UInt32",
+    "Int64": "Int64",
+    "UInt64": "UInt64",
+    "Single": "Single",
+    "Double": "Double",
+    "Decimal": "Decimal",
+    "TimeSpan": "TimeSpan"
+  },
+  "arithmetic": {
+    "Add": [
+      {
+        "left": "String",
+        "result": "String"
+      },
+      {
+        "right": "String",
+        "result": "String"
+      },
+      {
+        "left": "DateTime",
+        "right": "TimeSpan",
+        "result": "DateTime"
+      },
+      {
+        "left": "DateTimeOffset",
+        "right": "TimeSpan",
+        "result": "DateTimeOffset"
+      },
+      {
+        "left": "TimeSpan",
+        "right": "TimeSpan",
+        "result": "TimeSpan"
+      }
+    ],
+    "Subtract": [
+      {
+        "left": "DateTime",
+        "right": "TimeSpan",
+        "result": "DateTime"
+      },
+      {
+        "left": "DateTimeOffset",
+        "right": "TimeSpan",
+        "result": "DateTimeOffset"
+      },
+      {
+        "left": "DateTime",
+        "right": "DateTime",
+        "result": "TimeSpan"
+      },
+      {
+        "left": "DateTimeOffset",
+        "right": "DateTimeOffset",
+        "result": "TimeSpan"
+      },
+      {
+        "left": "TimeSpan",
+        "right": "TimeSpan",
+        "result": "TimeSpan"
+      }
+    ]
+  }
+}

@@ -20,6 +20,12 @@
 
   <ItemGroup>
     <PackageReference Include="LibGit2Sharp" Version="0.30.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.11.0">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.11.0">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.*" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.*">
       <PrivateAssets>all</PrivateAssets>
@@ -31,6 +37,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\WebAppBuilder.Designer.CSharp\WebAppBuilder.Designer.CSharp.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="SourceCode/Rules/expression-operations.json" LogicalName="WebAppBuilder.Rules.ExpressionOperations.json" />
+    <EmbeddedResource Include="SourceCode/Rules/type-conversions.json" LogicalName="WebAppBuilder.Rules.TypeConversions.json" />
+    <EmbeddedResource Include="SourceCode/Rules/sequence-operations.json" LogicalName="WebAppBuilder.Rules.SequenceOperations.json" />
   </ItemGroup>
 
 </Project>

@@ -1,5 +1,5 @@
 ﻿using FluentAssertions;
-using WebAppBuilder.Designer.Core.SourceCode;
+using WebAppBuilder.Designer.Core.SourceCode.ViewModels;
 
 namespace WebAppBuilder.Designer.Test
 {

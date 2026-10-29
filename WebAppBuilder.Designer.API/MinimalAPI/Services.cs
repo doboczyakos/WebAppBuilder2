@@ -1,4 +1,7 @@
-﻿using WebAppBuilder.Designer.Core.SourceCode;
+﻿using WebAppBuilder.Designer.CSharp.Domain;
+using WebAppBuilder.Designer.Core.SourceCode;
+using WebAppBuilder.Designer.Core.SourceCode.Rules;
+using WebAppBuilder.Designer.Core.SourceCode.ViewModels;
 using WebAppBuilder.Designer.Core.UserManagement;
 using WebAppBuilder.Designer.Core.UserManagement.Model;
 

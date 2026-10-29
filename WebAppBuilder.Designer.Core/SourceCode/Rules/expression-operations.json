@@ -1,0 +1,2681 @@
+[
+  {
+    "id": "System.String.Format(System.String,System.Object)",
+    "owner": "String",
+    "name": "Format",
+    "kind": "Static",
+    "category": "Text",
+    "parameters": [
+      {
+        "name": "format",
+        "type": {
+          "type": "String"
+        }
+      },
+      {
+        "name": "value",
+        "type": {
+          "type": "Object"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "String"
+    }
+  },
+  {
+    "id": "System.String.Format(System.String,System.Object,System.Object)",
+    "owner": "String",
+    "name": "Format",
+    "kind": "Static",
+    "category": "Text",
+    "parameters": [
+      {
+        "name": "format",
+        "type": {
+          "type": "String"
+        }
+      },
+      {
+        "name": "value1",
+        "type": {
+          "type": "Object"
+        }
+      },
+      {
+        "name": "value2",
+        "type": {
+          "type": "Object"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "String"
+    }
+  },
+  {
+    "id": "System.String.Format(System.String,System.Object,System.Object,System.Object)",
+    "owner": "String",
+    "name": "Format",
+    "kind": "Static",
+    "category": "Text",
+    "parameters": [
+      {
+        "name": "format",
+        "type": {
+          "type": "String"
+        }
+      },
+      {
+        "name": "value1",
+        "type": {
+          "type": "Object"
+        }
+      },
+      {
+        "name": "value2",
+        "type": {
+          "type": "Object"
+        }
+      },
+      {
+        "name": "value3",
+        "type": {
+          "type": "Object"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "String"
+    }
+  },
+  {
+    "id": "System.String.Split(System.Char[])",
+    "owner": "String",
+    "name": "Split",
+    "kind": "Instance",
+    "category": "Text",
+    "parameters": [
+      {
+        "name": "separators",
+        "type": {
+          "type": "Char",
+          "collection": "Generic"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "String",
+      "collection": "Generic"
+    }
+  },
+  {
+    "id": "System.String.Trim()",
+    "owner": "String",
+    "name": "Trim",
+    "kind": "Instance",
+    "category": "Text",
+    "parameters": [],
+    "resultType": {
+      "type": "String"
+    }
+  },
+  {
+    "id": "System.String.IsNullOrEmpty(System.String)",
+    "owner": "String",
+    "name": "IsNullOrEmpty",
+    "kind": "Static",
+    "category": "Text",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Boolean"
+    }
+  },
+  {
+    "id": "System.String.IsNullOrWhiteSpace(System.String)",
+    "owner": "String",
+    "name": "IsNullOrWhiteSpace",
+    "kind": "Static",
+    "category": "Text",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Boolean"
+    }
+  },
+  {
+    "id": "System.Char.IsDigit(System.Char)",
+    "owner": "Char",
+    "name": "IsDigit",
+    "kind": "Static",
+    "category": "Text",
+    "parameters": [
+      {
+        "name": "character",
+        "type": {
+          "type": "Char"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Boolean"
+    }
+  },
+  {
+    "id": "System.SByte.Parse(System.String)",
+    "owner": "SByte",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "SByte"
+    }
+  },
+  {
+    "id": "System.Byte.Parse(System.String)",
+    "owner": "Byte",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Byte"
+    }
+  },
+  {
+    "id": "System.Int16.Parse(System.String)",
+    "owner": "Int16",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int16"
+    }
+  },
+  {
+    "id": "System.UInt16.Parse(System.String)",
+    "owner": "UInt16",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "UInt16"
+    }
+  },
+  {
+    "id": "System.Int32.Parse(System.String)",
+    "owner": "Int32",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.UInt32.Parse(System.String)",
+    "owner": "UInt32",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "UInt32"
+    }
+  },
+  {
+    "id": "System.Int64.Parse(System.String)",
+    "owner": "Int64",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.UInt64.Parse(System.String)",
+    "owner": "UInt64",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "UInt64"
+    }
+  },
+  {
+    "id": "System.Single.Parse(System.String)",
+    "owner": "Single",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Single"
+    }
+  },
+  {
+    "id": "System.Double.Parse(System.String)",
+    "owner": "Double",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Decimal.Parse(System.String)",
+    "owner": "Decimal",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Numbers",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Decimal"
+    }
+  },
+  {
+    "id": "System.Math.Acos(System.Double)",
+    "owner": "Math",
+    "name": "Acos",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Asin(System.Double)",
+    "owner": "Math",
+    "name": "Asin",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Atan(System.Double)",
+    "owner": "Math",
+    "name": "Atan",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Ceiling(System.Double)",
+    "owner": "Math",
+    "name": "Ceiling",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Cos(System.Double)",
+    "owner": "Math",
+    "name": "Cos",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Exp(System.Double)",
+    "owner": "Math",
+    "name": "Exp",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Floor(System.Double)",
+    "owner": "Math",
+    "name": "Floor",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Log(System.Double)",
+    "owner": "Math",
+    "name": "Log",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Round(System.Double)",
+    "owner": "Math",
+    "name": "Round",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Sin(System.Double)",
+    "owner": "Math",
+    "name": "Sin",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Sqrt(System.Double)",
+    "owner": "Math",
+    "name": "Sqrt",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Tan(System.Double)",
+    "owner": "Math",
+    "name": "Tan",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Pow(System.Double,System.Double)",
+    "owner": "Math",
+    "name": "Pow",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      },
+      {
+        "name": "other",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Log(System.Double,System.Double)",
+    "owner": "Math",
+    "name": "Log",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      },
+      {
+        "name": "other",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Abs(System.Int32)",
+    "owner": "Math",
+    "name": "Abs",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.Math.Min(System.Int32,System.Int32)",
+    "owner": "Math",
+    "name": "Min",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.Math.Max(System.Int32,System.Int32)",
+    "owner": "Math",
+    "name": "Max",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.Math.Abs(System.Int64)",
+    "owner": "Math",
+    "name": "Abs",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Int64"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.Math.Min(System.Int64,System.Int64)",
+    "owner": "Math",
+    "name": "Min",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Int64"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Int64"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.Math.Max(System.Int64,System.Int64)",
+    "owner": "Math",
+    "name": "Max",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Int64"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Int64"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.Math.Abs(System.Single)",
+    "owner": "Math",
+    "name": "Abs",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Single"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Single"
+    }
+  },
+  {
+    "id": "System.Math.Min(System.Single,System.Single)",
+    "owner": "Math",
+    "name": "Min",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Single"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Single"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Single"
+    }
+  },
+  {
+    "id": "System.Math.Max(System.Single,System.Single)",
+    "owner": "Math",
+    "name": "Max",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Single"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Single"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Single"
+    }
+  },
+  {
+    "id": "System.Math.Abs(System.Double)",
+    "owner": "Math",
+    "name": "Abs",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Min(System.Double,System.Double)",
+    "owner": "Math",
+    "name": "Min",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Double"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Max(System.Double,System.Double)",
+    "owner": "Math",
+    "name": "Max",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Double"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Abs(System.Decimal)",
+    "owner": "Math",
+    "name": "Abs",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Decimal"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Decimal"
+    }
+  },
+  {
+    "id": "System.Math.Min(System.Decimal,System.Decimal)",
+    "owner": "Math",
+    "name": "Min",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Decimal"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Decimal"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Decimal"
+    }
+  },
+  {
+    "id": "System.Math.Max(System.Decimal,System.Decimal)",
+    "owner": "Math",
+    "name": "Max",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "Decimal"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "Decimal"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Decimal"
+    }
+  },
+  {
+    "id": "System.Math.Round(System.Double,System.Int32)",
+    "owner": "Math",
+    "name": "Round",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      },
+      {
+        "name": "digits",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Math.Round(System.Decimal,System.Int32)",
+    "owner": "Math",
+    "name": "Round",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Decimal"
+        }
+      },
+      {
+        "name": "digits",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Decimal"
+    }
+  },
+  {
+    "id": "System.Math.Ceiling(System.Decimal)",
+    "owner": "Math",
+    "name": "Ceiling",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Decimal"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Decimal"
+    }
+  },
+  {
+    "id": "System.Math.Floor(System.Decimal)",
+    "owner": "Math",
+    "name": "Floor",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Decimal"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Decimal"
+    }
+  },
+  {
+    "id": "System.Math.Round(System.Decimal)",
+    "owner": "Math",
+    "name": "Round",
+    "kind": "Static",
+    "category": "Math",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Decimal"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Decimal"
+    }
+  },
+  {
+    "id": "System.Math.PI()",
+    "owner": "Math",
+    "name": "PI",
+    "kind": "StaticMember",
+    "category": "Math",
+    "parameters": [],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.Guid.Empty()",
+    "owner": "Guid",
+    "name": "Empty",
+    "kind": "StaticMember",
+    "category": "Guid",
+    "parameters": [],
+    "resultType": {
+      "type": "Guid"
+    }
+  },
+  {
+    "id": "System.Guid.Parse(System.String)",
+    "owner": "Guid",
+    "name": "Parse",
+    "kind": "Static",
+    "category": "Guid",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Guid"
+    }
+  },
+  {
+    "id": "System.Text.RegularExpressions.Regex.IsMatch(System.String,System.String)",
+    "owner": "Regex",
+    "name": "IsMatch",
+    "kind": "Static",
+    "category": "Text",
+    "parameters": [
+      {
+        "name": "text",
+        "type": {
+          "type": "String"
+        }
+      },
+      {
+        "name": "pattern",
+        "type": {
+          "type": "String"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Boolean"
+    }
+  },
+  {
+    "id": "System.DateTime.Year()",
+    "owner": "DateTime",
+    "name": "Year",
+    "kind": "Member",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTime.Month()",
+    "owner": "DateTime",
+    "name": "Month",
+    "kind": "Member",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTime.Day()",
+    "owner": "DateTime",
+    "name": "Day",
+    "kind": "Member",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTime.Hour()",
+    "owner": "DateTime",
+    "name": "Hour",
+    "kind": "Member",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTime.Minute()",
+    "owner": "DateTime",
+    "name": "Minute",
+    "kind": "Member",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTime.Second()",
+    "owner": "DateTime",
+    "name": "Second",
+    "kind": "Member",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTime.Millisecond()",
+    "owner": "DateTime",
+    "name": "Millisecond",
+    "kind": "Member",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTime.Ticks()",
+    "owner": "DateTime",
+    "name": "Ticks",
+    "kind": "Member",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.DateTime.Date()",
+    "owner": "DateTime",
+    "name": "Date",
+    "kind": "Member",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.Now()",
+    "owner": "DateTime",
+    "name": "Now",
+    "kind": "StaticMember",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.UtcNow()",
+    "owner": "DateTime",
+    "name": "UtcNow",
+    "kind": "StaticMember",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.Today()",
+    "owner": "DateTime",
+    "name": "Today",
+    "kind": "StaticMember",
+    "category": "DateTime",
+    "parameters": [],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.AddYears(System.Int32)",
+    "owner": "DateTime",
+    "name": "AddYears",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.AddMonths(System.Int32)",
+    "owner": "DateTime",
+    "name": "AddMonths",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.AddDays(System.Double)",
+    "owner": "DateTime",
+    "name": "AddDays",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.AddHours(System.Double)",
+    "owner": "DateTime",
+    "name": "AddHours",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.AddMinutes(System.Double)",
+    "owner": "DateTime",
+    "name": "AddMinutes",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.AddSeconds(System.Double)",
+    "owner": "DateTime",
+    "name": "AddSeconds",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.AddMilliseconds(System.Double)",
+    "owner": "DateTime",
+    "name": "AddMilliseconds",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.AddTicks(System.Int64)",
+    "owner": "DateTime",
+    "name": "AddTicks",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Int64"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.Add(System.TimeSpan)",
+    "owner": "DateTime",
+    "name": "Add",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime.Subtract(System.DateTime)",
+    "owner": "DateTime",
+    "name": "Subtract",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "other",
+        "type": {
+          "type": "DateTime"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.DateTime.Subtract(System.TimeSpan)",
+    "owner": "DateTime",
+    "name": "Subtract",
+    "kind": "Instance",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime..ctor(System.Int64)",
+    "owner": "DateTime",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "ticks",
+        "type": {
+          "type": "Int64"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime..ctor(System.Int32,System.Int32,System.Int32)",
+    "owner": "DateTime",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "year",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "month",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "day",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime..ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)",
+    "owner": "DateTime",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "year",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "month",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "day",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "hour",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "minute",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "second",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTime..ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)",
+    "owner": "DateTime",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "DateTime",
+    "parameters": [
+      {
+        "name": "year",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "month",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "day",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "hour",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "minute",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "second",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "millisecond",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Year()",
+    "owner": "DateTimeOffset",
+    "name": "Year",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Month()",
+    "owner": "DateTimeOffset",
+    "name": "Month",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Day()",
+    "owner": "DateTimeOffset",
+    "name": "Day",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Hour()",
+    "owner": "DateTimeOffset",
+    "name": "Hour",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Minute()",
+    "owner": "DateTimeOffset",
+    "name": "Minute",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Second()",
+    "owner": "DateTimeOffset",
+    "name": "Second",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Millisecond()",
+    "owner": "DateTimeOffset",
+    "name": "Millisecond",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Ticks()",
+    "owner": "DateTimeOffset",
+    "name": "Ticks",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Date()",
+    "owner": "DateTimeOffset",
+    "name": "Date",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Now()",
+    "owner": "DateTimeOffset",
+    "name": "Now",
+    "kind": "StaticMember",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.UtcNow()",
+    "owner": "DateTimeOffset",
+    "name": "UtcNow",
+    "kind": "StaticMember",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Offset()",
+    "owner": "DateTimeOffset",
+    "name": "Offset",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.DateTime()",
+    "owner": "DateTimeOffset",
+    "name": "DateTime",
+    "kind": "Member",
+    "category": "DateTimeOffset",
+    "parameters": [],
+    "resultType": {
+      "type": "DateTime"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.AddYears(System.Int32)",
+    "owner": "DateTimeOffset",
+    "name": "AddYears",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.AddMonths(System.Int32)",
+    "owner": "DateTimeOffset",
+    "name": "AddMonths",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.AddDays(System.Double)",
+    "owner": "DateTimeOffset",
+    "name": "AddDays",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.AddHours(System.Double)",
+    "owner": "DateTimeOffset",
+    "name": "AddHours",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.AddMinutes(System.Double)",
+    "owner": "DateTimeOffset",
+    "name": "AddMinutes",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.AddSeconds(System.Double)",
+    "owner": "DateTimeOffset",
+    "name": "AddSeconds",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.AddMilliseconds(System.Double)",
+    "owner": "DateTimeOffset",
+    "name": "AddMilliseconds",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.AddTicks(System.Int64)",
+    "owner": "DateTimeOffset",
+    "name": "AddTicks",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Int64"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Add(System.TimeSpan)",
+    "owner": "DateTimeOffset",
+    "name": "Add",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Subtract(System.DateTimeOffset)",
+    "owner": "DateTimeOffset",
+    "name": "Subtract",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "other",
+        "type": {
+          "type": "DateTimeOffset"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset.Subtract(System.TimeSpan)",
+    "owner": "DateTimeOffset",
+    "name": "Subtract",
+    "kind": "Instance",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset..ctor(System.Int64,System.TimeSpan)",
+    "owner": "DateTimeOffset",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "ticks",
+        "type": {
+          "type": "Int64"
+        }
+      },
+      {
+        "name": "offset",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset..ctor(System.DateTime)",
+    "owner": "DateTimeOffset",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "dateTime",
+        "type": {
+          "type": "DateTime"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset..ctor(System.DateTime,System.TimeSpan)",
+    "owner": "DateTimeOffset",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "dateTime",
+        "type": {
+          "type": "DateTime"
+        }
+      },
+      {
+        "name": "offset",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset..ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.TimeSpan)",
+    "owner": "DateTimeOffset",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "year",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "month",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "day",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "hour",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "minute",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "second",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "offset",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.DateTimeOffset..ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.TimeSpan)",
+    "owner": "DateTimeOffset",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "DateTimeOffset",
+    "parameters": [
+      {
+        "name": "year",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "month",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "day",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "hour",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "minute",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "second",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "millisecond",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "offset",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "DateTimeOffset"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TicksPerDay()",
+    "owner": "TimeSpan",
+    "name": "TicksPerDay",
+    "kind": "StaticMember",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TicksPerHour()",
+    "owner": "TimeSpan",
+    "name": "TicksPerHour",
+    "kind": "StaticMember",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TicksPerMinute()",
+    "owner": "TimeSpan",
+    "name": "TicksPerMinute",
+    "kind": "StaticMember",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TicksPerSecond()",
+    "owner": "TimeSpan",
+    "name": "TicksPerSecond",
+    "kind": "StaticMember",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TicksPerMillisecond()",
+    "owner": "TimeSpan",
+    "name": "TicksPerMillisecond",
+    "kind": "StaticMember",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TotalDays()",
+    "owner": "TimeSpan",
+    "name": "TotalDays",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Days()",
+    "owner": "TimeSpan",
+    "name": "Days",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.TimeSpan.FromDays(System.Double)",
+    "owner": "TimeSpan",
+    "name": "FromDays",
+    "kind": "Static",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TotalHours()",
+    "owner": "TimeSpan",
+    "name": "TotalHours",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Hours()",
+    "owner": "TimeSpan",
+    "name": "Hours",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.TimeSpan.FromHours(System.Double)",
+    "owner": "TimeSpan",
+    "name": "FromHours",
+    "kind": "Static",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TotalMinutes()",
+    "owner": "TimeSpan",
+    "name": "TotalMinutes",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Minutes()",
+    "owner": "TimeSpan",
+    "name": "Minutes",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.TimeSpan.FromMinutes(System.Double)",
+    "owner": "TimeSpan",
+    "name": "FromMinutes",
+    "kind": "Static",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TotalSeconds()",
+    "owner": "TimeSpan",
+    "name": "TotalSeconds",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Seconds()",
+    "owner": "TimeSpan",
+    "name": "Seconds",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.TimeSpan.FromSeconds(System.Double)",
+    "owner": "TimeSpan",
+    "name": "FromSeconds",
+    "kind": "Static",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.TotalMilliseconds()",
+    "owner": "TimeSpan",
+    "name": "TotalMilliseconds",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Double"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Milliseconds()",
+    "owner": "TimeSpan",
+    "name": "Milliseconds",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.TimeSpan.FromMilliseconds(System.Double)",
+    "owner": "TimeSpan",
+    "name": "FromMilliseconds",
+    "kind": "Static",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "Double"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Ticks()",
+    "owner": "TimeSpan",
+    "name": "Ticks",
+    "kind": "Member",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "Int64"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Zero()",
+    "owner": "TimeSpan",
+    "name": "Zero",
+    "kind": "StaticMember",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.FromTicks(System.Int64)",
+    "owner": "TimeSpan",
+    "name": "FromTicks",
+    "kind": "Static",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "ticks",
+        "type": {
+          "type": "Int64"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Add(System.TimeSpan)",
+    "owner": "TimeSpan",
+    "name": "Add",
+    "kind": "Instance",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Subtract(System.TimeSpan)",
+    "owner": "TimeSpan",
+    "name": "Subtract",
+    "kind": "Instance",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Duration()",
+    "owner": "TimeSpan",
+    "name": "Duration",
+    "kind": "Instance",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Negate()",
+    "owner": "TimeSpan",
+    "name": "Negate",
+    "kind": "Instance",
+    "category": "TimeSpan",
+    "parameters": [],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Compare(System.TimeSpan,System.TimeSpan)",
+    "owner": "TimeSpan",
+    "name": "Compare",
+    "kind": "Static",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "TimeSpan"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Int32"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Equals(System.TimeSpan)",
+    "owner": "TimeSpan",
+    "name": "Equals",
+    "kind": "Instance",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "value",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Boolean"
+    }
+  },
+  {
+    "id": "System.TimeSpan.Equals(System.TimeSpan,System.TimeSpan)",
+    "owner": "TimeSpan",
+    "name": "Equals",
+    "kind": "Static",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "left",
+        "type": {
+          "type": "TimeSpan"
+        }
+      },
+      {
+        "name": "right",
+        "type": {
+          "type": "TimeSpan"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "Boolean"
+    }
+  },
+  {
+    "id": "System.TimeSpan..ctor(System.Int64)",
+    "owner": "TimeSpan",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "ticks",
+        "type": {
+          "type": "Int64"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan..ctor(System.Int32,System.Int32,System.Int32)",
+    "owner": "TimeSpan",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "hours",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "minutes",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "seconds",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan..ctor(System.Int32,System.Int32,System.Int32,System.Int32)",
+    "owner": "TimeSpan",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "days",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "hours",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "minutes",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "seconds",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  },
+  {
+    "id": "System.TimeSpan..ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)",
+    "owner": "TimeSpan",
+    "name": ".ctor",
+    "kind": "New",
+    "category": "TimeSpan",
+    "parameters": [
+      {
+        "name": "days",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "hours",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "minutes",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "seconds",
+        "type": {
+          "type": "Int32"
+        }
+      },
+      {
+        "name": "milliseconds",
+        "type": {
+          "type": "Int32"
+        }
+      }
+    ],
+    "resultType": {
+      "type": "TimeSpan"
+    }
+  }
+]

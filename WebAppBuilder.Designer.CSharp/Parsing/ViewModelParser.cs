@@ -10,12 +10,15 @@ namespace WebAppBuilder.Designer.CSharp.Parsing
 {
     public class ViewModelParser
     {
+        public string GetNamespace(string code)
+        {
+            return GetNamespaceDeclaration(CSharpSyntaxTree.ParseText(code)).Name.ToString();
+        }
+
         public ViewModelDefinition? Parse(string code)
         {
             var tree = CSharpSyntaxTree.ParseText(code);
-            var childNodes = tree.GetRoot().ChildNodes();
-
-            var ns = childNodes.OfType<BaseNamespaceDeclarationSyntax>().Single();
+            var ns = GetNamespaceDeclaration(tree);
             var namespaceChildNodes = ns.ChildNodes();
             var classes = namespaceChildNodes.OfType<ClassDeclarationSyntax>().ToArray();
 
@@ -62,12 +65,20 @@ namespace WebAppBuilder.Designer.CSharp.Parsing
             ViewModelPropertyDefinition[] CreatePropertyDefinitions(IEnumerable<PropertyDeclarationSyntax> properties)
                 => properties.Select(prop => new { Property = prop, DisplayAttribute = GetDisplayAttribute(prop.AttributeLists) })
                 .Where(p => p.DisplayAttribute != null)
-                .Select(p => new ViewModelPropertyDefinition
+                .Select(p =>
                 {
-                    Attributes = GetAttributes(p.Property.AttributeLists),
-                    DisplayAttribute = p.DisplayAttribute!,
-                    Name = p.Property.Identifier.Text,
-                    Type = CreateType(p.Property.Type)
+                    var shape = GetTypeShape(p.Property.Type);
+                    return new ViewModelPropertyDefinition
+                    {
+                        Attributes = GetAttributes(p.Property.AttributeLists),
+                        DisplayAttribute = p.DisplayAttribute!,
+                        Name = p.Property.Identifier.Text,
+                        Type = CreateType(shape.ElementType),
+                        IsNullable = shape.IsNullable,
+                        IsCollection = shape.IsCollection,
+                        IsCollectionElementNullable = shape.IsElementNullable,
+                        CanWrite = p.Property.AccessorList?.Accessors.Any(a => a.IsKind(SyntaxKind.SetAccessorDeclaration) || a.IsKind(SyntaxKind.InitAccessorDeclaration)) == true
+                    };
                 })
                 .ToArray();
 
@@ -105,7 +116,6 @@ namespace WebAppBuilder.Designer.CSharp.Parsing
                         .Where(e => e != null).SingleOrDefault();
 
                     AttributeArgumentSyntax? GetArgument(string argumentName) => attributeSyntax.ArgumentList?.Arguments.FirstOrDefault(arg => arg.NameEquals?.ChildNodes().OfType<IdentifierNameSyntax>().Single().Identifier.Text == argumentName);
-
                 }
             }
 
@@ -115,13 +125,13 @@ namespace WebAppBuilder.Designer.CSharp.Parsing
                     ? Type.GetType(elementType.ToString()) ?? Type.GetType("System." + elementType.ToString()) ?? GetBuiltInType(elementType.ToString())
                     : Type.GetType(typeSyntax.ToString()) ?? Type.GetType("System." + typeSyntax.ToString()) ?? GetBuiltInType(typeSyntax.ToString());
 
-                if (builtInType != null && UIDataTypeHelper.GetUIDataTypeOrNull(builtInType, _ => null) is var uiDataType && uiDataType != null)
-                    return new BuiltInTypeDefinition { Name = typeSyntax.ToString(), Type = builtInType, UIDataType = uiDataType.Value };
+                if (builtInType != null)
+                    return new BuiltInTypeDefinition { Name = typeSyntax.ToString(), Type = builtInType, UIDataType = UIDataTypeHelper.GetUIDataTypeOrNull(builtInType, _ => null) };
 
                 if (enums.TryGetValue(IsNullable(typeSyntax, out var enumElementType) ? TryGetNameFromQualifiedNameSyntax(enumElementType).ToString() : TryGetNameFromQualifiedNameSyntax(typeSyntax).ToString(), out var e))
                     return new EnumTypeDefinition { EnumDefinition = e, Name = typeSyntax.ToString() };
 
-                if (complexTypes.TryGetValue(typeSyntax.ToString(), out var complexType))
+                if (complexTypes.TryGetValue(TryGetNameFromQualifiedNameSyntax(typeSyntax), out var complexType))
                     return complexType;
 
                 if (TryGetNameFromQualifiedNameSyntax(IsNullable(typeSyntax, out var saveOperationType) ? saveOperationType : typeSyntax) == nameof(SaveFormOperation))
@@ -130,51 +140,85 @@ namespace WebAppBuilder.Designer.CSharp.Parsing
                     return new OperationTypeDefinition { Name = nameof(CancelFormOperation) };
 
                 throw new InvalidOperationException("Invalid type");
+            }
 
-                static bool IsNullable(TypeSyntax typeSyntax, [NotNullWhen(true)] out TypeSyntax? elementType)
+            static TypeShape GetTypeShape(TypeSyntax source)
+            {
+                var isNullable = IsNullable(source, out var nullableSource);
+                var type = isNullable ? nullableSource! : source;
+                var generic = type switch
                 {
-                    if (typeSyntax is NullableTypeSyntax nullableTypeSyntax)
-                    {
-                        elementType = nullableTypeSyntax.ElementType;
-                        return true;
-                    }
-
-                    if (typeSyntax is GenericNameSyntax genericNameSyntax && genericNameSyntax.Identifier.Text.Contains("Nullable"))
-                    {
-                        elementType = genericNameSyntax.TypeArgumentList.Arguments.Single();
-                        return true;
-                    }
-
-                    if (typeSyntax is QualifiedNameSyntax qualifiedNameSyntax && qualifiedNameSyntax.ChildNodes().OfType<GenericNameSyntax>().SingleOrDefault() is var qualifiedGenericNameSyntax && qualifiedGenericNameSyntax != null)
-                        return IsNullable(qualifiedGenericNameSyntax, out elementType);
-
-                    elementType = null;
-                    return false;
-                }
-
-                static string TryGetNameFromQualifiedNameSyntax(TypeSyntax typeSyntax) => typeSyntax is QualifiedNameSyntax qualifiedNameSyntax
-                    && qualifiedNameSyntax.ChildNodes().OfType<IdentifierNameSyntax>().SingleOrDefault() is var identifierNameSyntax
-                    && identifierNameSyntax != null ? identifierNameSyntax.Identifier.Text : typeSyntax.ToString();
-
-                static Type? GetBuiltInType(string typeName) => typeName switch
-                {
-                    "bool" => typeof(bool),
-                    "string" => typeof(string),
-                    "byte" => typeof(byte),
-                    "ushort" => typeof(ushort),
-                    "uint" => typeof(uint),
-                    "ulong" => typeof(ulong),
-                    "sbyte" => typeof(sbyte),
-                    "short" => typeof(short),
-                    "int" => typeof(int),
-                    "long" => typeof(long),
-                    "decimal" => typeof(decimal),
-                    "float" => typeof(float),
-                    "double" => typeof(double),
-                    "char" => typeof(char),
+                    GenericNameSyntax direct => direct,
+                    QualifiedNameSyntax qualified => qualified.Right as GenericNameSyntax,
+                    AliasQualifiedNameSyntax alias => alias.Name as GenericNameSyntax,
                     _ => null
                 };
+                if (generic != null && generic.Identifier.ValueText == nameof(List<object>) && generic.TypeArgumentList.Arguments.Count == 1)
+                {
+                    var element = generic.TypeArgumentList.Arguments[0];
+                    var elementNullable = IsNullable(element, out var nullableElement);
+                    return new(elementNullable ? nullableElement! : element, true, isNullable, elementNullable);
+                }
+
+                return new(type, false, isNullable, false);
             }
+
+            static bool IsNullable(TypeSyntax typeSyntax, [NotNullWhen(true)] out TypeSyntax? elementType)
+            {
+                if (typeSyntax is NullableTypeSyntax nullableTypeSyntax)
+                {
+                    elementType = nullableTypeSyntax.ElementType;
+                    return true;
+                }
+
+                if (typeSyntax is GenericNameSyntax genericNameSyntax && genericNameSyntax.Identifier.Text.Contains("Nullable"))
+                {
+                    elementType = genericNameSyntax.TypeArgumentList.Arguments.Single();
+                    return true;
+                }
+
+                if (typeSyntax is QualifiedNameSyntax qualifiedNameSyntax && qualifiedNameSyntax.ChildNodes().OfType<GenericNameSyntax>().SingleOrDefault() is var qualifiedGenericNameSyntax && qualifiedGenericNameSyntax != null)
+                    return IsNullable(qualifiedGenericNameSyntax, out elementType);
+
+                elementType = null;
+                return false;
+            }
+
+            static string TryGetNameFromQualifiedNameSyntax(TypeSyntax typeSyntax) => typeSyntax switch
+            {
+                QualifiedNameSyntax qualifiedNameSyntax => qualifiedNameSyntax.Right.Identifier.Text,
+                AliasQualifiedNameSyntax aliasQualifiedNameSyntax => aliasQualifiedNameSyntax.Name.Identifier.Text,
+                IdentifierNameSyntax identifierNameSyntax => identifierNameSyntax.Identifier.Text,
+                GenericNameSyntax genericNameSyntax => genericNameSyntax.Identifier.Text,
+                PredefinedTypeSyntax predefinedTypeSyntax => predefinedTypeSyntax.Keyword.Text,
+                _ => typeSyntax.ToString()
+            };
+
+            static Type? GetBuiltInType(string typeName) => typeName switch
+            {
+                "bool" => typeof(bool),
+                "string" => typeof(string),
+                "byte" => typeof(byte),
+                "ushort" => typeof(ushort),
+                "uint" => typeof(uint),
+                "ulong" => typeof(ulong),
+                "sbyte" => typeof(sbyte),
+                "short" => typeof(short),
+                "int" => typeof(int),
+                "long" => typeof(long),
+                "decimal" => typeof(decimal),
+                "float" => typeof(float),
+                "double" => typeof(double),
+                "char" => typeof(char),
+                _ => null
+            };
         }
+
+        private static BaseNamespaceDeclarationSyntax GetNamespaceDeclaration(SyntaxTree tree)
+        {
+            return tree.GetRoot().ChildNodes().OfType<BaseNamespaceDeclarationSyntax>().Single();
+        }
+
+        private readonly record struct TypeShape(TypeSyntax ElementType, bool IsCollection, bool IsNullable, bool IsElementNullable);
     }
 }

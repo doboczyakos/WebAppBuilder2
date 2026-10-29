@@ -1,7 +1,7 @@
 ﻿using System.Text.RegularExpressions;
 using System.Xml;
 
-namespace WebAppBuilder.Designer.Core.SourceCode
+namespace WebAppBuilder.Designer.Core.SourceCode.ViewModels
 {
     public interface ISourceCodeWriter
     {
