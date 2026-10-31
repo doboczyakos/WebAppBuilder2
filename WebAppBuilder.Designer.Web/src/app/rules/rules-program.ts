@@ -1,6 +1,98 @@
+export enum RulesType {
+  Object = 'Object',
+  String = 'String',
+  Boolean = 'Boolean',
+  Char = 'Char',
+  Byte = 'Byte',
+  SByte = 'SByte',
+  Int16 = 'Int16',
+  UInt16 = 'UInt16',
+  Int32 = 'Int32',
+  UInt32 = 'UInt32',
+  Int64 = 'Int64',
+  UInt64 = 'UInt64',
+  Single = 'Single',
+  Double = 'Double',
+  Decimal = 'Decimal',
+  DateTime = 'DateTime',
+  DateTimeOffset = 'DateTimeOffset',
+  DateOnly = 'DateOnly',
+  TimeOnly = 'TimeOnly',
+  TimeSpan = 'TimeSpan',
+  Guid = 'Guid',
+  Math = 'Math',
+  Regex = 'Regex',
+  Enumerable = 'Enumerable',
+  RulerList = 'RulerList',
+  RulerListItem = 'RulerListItem',
+  RulerListItemBase = 'RulerListItemBase',
+  Complex = 'Complex',
+  Enum = 'Enum'
+}
+
+export enum CollectionType {
+  Generic = 'Generic',
+  List = 'List'
+}
+
 export interface RulesTypeReference {
-  typeId: string;
-  isNullable: boolean;
+  type: RulesType;
+  isNullable?: boolean;
+  collection?: CollectionType | null;
+  isElementNullable?: boolean;
+  name?: string | null;
+}
+
+export enum RuleAccess {
+  Hidden = 'Hidden',
+  Readonly = 'Readonly',
+  Enabled = 'Enabled',
+  Required = 'Required'
+}
+
+export enum CompareOperator {
+  Equal = 'Equal',
+  NotEqual = 'NotEqual',
+  LessThan = 'LessThan',
+  LessThanEqual = 'LessThanEqual',
+  GreaterThan = 'GreaterThan',
+  GreaterThanEqual = 'GreaterThanEqual'
+}
+
+export enum RuleBinaryOperator {
+  Add = 'Add',
+  Subtract = 'Subtract',
+  Multiply = 'Multiply',
+  Divide = 'Divide',
+  Modulo = 'Modulo',
+  And = 'And',
+  Or = 'Or',
+  Equal = 'Equal',
+  NotEqual = 'NotEqual',
+  LessThan = 'LessThan',
+  LessThanOrEqual = 'LessThanOrEqual',
+  GreaterThan = 'GreaterThan',
+  GreaterThanOrEqual = 'GreaterThanOrEqual',
+  Coalesce = 'Coalesce',
+  BitAnd = 'BitAnd',
+  BitOr = 'BitOr',
+  Xor = 'Xor',
+  ShiftLeft = 'ShiftLeft',
+  ShiftRight = 'ShiftRight'
+}
+
+export enum RuleUnaryOperator {
+  Not = 'Not'
+}
+
+export enum RuleDispatch {
+  Static = 'Static',
+  Instance = 'Instance',
+  Member = 'Member',
+  StaticMember = 'StaticMember',
+  New = 'New',
+  External = 'External',
+  Sequence = 'Sequence'
 }
 
 export interface RulesProgram {
@@ -29,24 +121,33 @@ export type RuleStatement = {
 
 export type RuleOperation = {
   ruleType: 'access';
-  access: string;
+  access: RuleAccess;
+  message?: RuleExpression | null;
 } | {
   ruleType: 'maxLength';
   length: number;
+  message?: RuleExpression | null;
 } | {
   ruleType: 'regex';
   pattern: RuleExpression;
+  message?: RuleExpression | null;
 } | {
   ruleType: 'compare';
-  operator: string;
+  operator: CompareOperator;
   value: RuleExpression;
+  message?: RuleExpression | null;
 } | {
-  ruleType: 'min' | 'max' | 'list' | 'setValue';
+  ruleType: 'min' | 'max';
+  value: RuleExpression;
+  message?: RuleExpression | null;
+} | {
+  ruleType: 'list' | 'setValue';
   value: RuleExpression;
 } | {
   ruleType: 'range';
   minimum: RuleExpression;
   maximum: RuleExpression;
+  message?: RuleExpression | null;
 };
 
 interface TypedRuleExpression {
@@ -60,11 +161,12 @@ export interface ReferenceRuleExpression extends TypedRuleExpression {
 }
 
 export interface RuleMethodReference {
-  declaringType: string;
+  declaringType?: RulesType | null;
   name: string;
-  dispatch: 'static' | 'instance' | 'member' | 'staticMember' | 'new' | 'external' | 'sequence' | 'nullable';
+  dispatch: RuleDispatch;
   parameterTypes: RulesTypeReference[];
   typeArguments: RulesTypeReference[];
+  dependency?: string | null;
 }
 
 export interface CallRuleExpression extends TypedRuleExpression {
@@ -79,26 +181,33 @@ export interface RuleParameter {
   type: RulesTypeReference;
 }
 
-export interface LambdaRuleExpression extends TypedRuleExpression {
+export interface LambdaRuleExpression {
   expressionType: 'lambda';
   parameters: RuleParameter[];
   body: RuleExpression;
 }
 
-export type RuleExpression = ReferenceRuleExpression | CallRuleExpression | LambdaRuleExpression | (TypedRuleExpression & ({
+export interface ConstantRuleExpression {
   expressionType: 'constant';
+  resultType?: RulesTypeReference | null;
   value: string | null;
-} | {
+}
+
+export type RuleExpression = ReferenceRuleExpression | CallRuleExpression | LambdaRuleExpression | ConstantRuleExpression | (TypedRuleExpression & ({
   expressionType: 'enum';
   member: string;
 } | {
+  expressionType: 'resource';
+  key: string;
+  text: string;
+} | {
   expressionType: 'binary';
-  operator: string;
+  operator: RuleBinaryOperator;
   left: RuleExpression;
   right: RuleExpression;
 } | {
   expressionType: 'unary';
-  operator: string;
+  operator: RuleUnaryOperator;
   operand: RuleExpression;
 } | {
   expressionType: 'conditional';
@@ -142,7 +251,7 @@ export interface ExternalMethodDescriptor {
 }
 
 export interface ExternalDependencyDescriptor {
-  typeId: string;
+  name: string;
   methods: ExternalMethodDescriptor[];
 }
 

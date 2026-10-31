@@ -1,0 +1,46 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.ComponentModel.DataAnnotations;
+using WebAppBuilder.ComponentModel;
+namespace Demo {
+ public enum Status { New, Done }
+ public class Person {[Display] public string Name {get;set;} = ""; [Display] public int Age {get;set;} [Display] public List<Person> Children {get;set;} = new();}
+ public class RoundTripModel : ViewModel {
+  [SetsRequiredMembers] public RoundTripModel() {Id="";}
+  [Display] public System.Object Value0 {get;set;} = default!;
+  [Display] public System.String Value1 {get;set;} = default!;
+  [Display] public System.Char Value2 {get;set;} = default!;
+  [Display] public System.Boolean Value3 {get;set;} = default!;
+  [Display] public System.SByte Value4 {get;set;} = default!;
+  [Display] public System.Byte Value5 {get;set;} = default!;
+  [Display] public System.Int16 Value6 {get;set;} = default!;
+  [Display] public System.UInt16 Value7 {get;set;} = default!;
+  [Display] public System.Int32 Value8 {get;set;} = default!;
+  [Display] public System.UInt32 Value9 {get;set;} = default!;
+  [Display] public System.Int64 Value10 {get;set;} = default!;
+  [Display] public System.UInt64 Value11 {get;set;} = default!;
+  [Display] public System.Single Value12 {get;set;} = default!;
+  [Display] public System.Double Value13 {get;set;} = default!;
+  [Display] public System.Decimal Value14 {get;set;} = default!;
+  [Display] public System.Guid Value15 {get;set;} = default!;
+  [Display] public System.DateTime Value16 {get;set;} = default!;
+  [Display] public System.DateTimeOffset Value17 {get;set;} = default!;
+  [Display] public System.TimeSpan Value18 {get;set;} = default!;
+  [Display] public System.Collections.Generic.List<System.String> Value19 {get;set;} = default!;
+  [Display] public System.Collections.Generic.List<System.Char> Value20 {get;set;} = default!;
+  [Display] public System.Int32? OptionalNumber {get;set;} = default!;
+  [Display] public System.Decimal? OptionalAmount {get;set;} = default!;
+  [Display] public System.DateTime? OptionalDate {get;set;} = default!;
+  [Display] public Demo.Status? Status {get;set;} = default!;
+  [Display] public System.Collections.Generic.List<Demo.Person> People {get;set;} = default!;
+  [Display] public System.Collections.Generic.List<System.Int32> Numbers {get;set;} = default!;
+  [Display] public System.Collections.Generic.List<System.Int32> NumberList {get;set;} = default!;
+  [Display] public Demo.Person Person {get;set;} = default!;
+ }
+ namespace Rules.Dependencies {public interface IDependency1 {int Compute(int value); System.Threading.Tasks.Task<int> ComputeAsync(int value); string Message();}
+public interface IDependency2 {int Compute(int value); System.Threading.Tasks.Task<int> ComputeAsync(int value); string Message();}
+public interface IDependency3 {int Compute(int value); System.Threading.Tasks.Task<int> ComputeAsync(int value); string Message();}
+public interface IDependency4 {int Compute(int value); System.Threading.Tasks.Task<int> ComputeAsync(int value); string Message();}}
+}
