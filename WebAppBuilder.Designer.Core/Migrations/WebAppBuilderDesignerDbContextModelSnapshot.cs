@@ -48,6 +48,10 @@ namespace WebAppBuilder.Designer.Core.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("RulesFolder")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ViewModelsFolder")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

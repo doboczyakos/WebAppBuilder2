@@ -20,6 +20,8 @@
     {
         public required string Name { get; set; }
 
+        public string? OriginalName { get; set; }
+
         public required FieldType Type { get; set; }
 
         public required FieldProperties Properties { get; set; }

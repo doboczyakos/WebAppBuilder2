@@ -103,8 +103,8 @@ namespace WebAppBuilder.Designer.Test
 
             await userOperations.RegisterUser(new("Test User", "test", "Pass9876"));
             var user = await userOperations.Authenticate(new("test", "Pass9876"));
-            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 1", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "Resource.resx"));
-            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 2", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "Resource.resx"));
+            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 1", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "/Rules", "Resource.resx"));
+            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 2", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "/Rules", "Resource.resx"));
 
             var projects = (await userOperations.GetProjects()).OrderBy(p => p.Id).ToArray();
 
@@ -120,8 +120,8 @@ namespace WebAppBuilder.Designer.Test
 
             await userOperations.RegisterUser(new("Test User", "test", "Pass9876"));
             var user = await userOperations.Authenticate(new("test", "Pass9876"));
-            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 1", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "Resource.resx"));
-            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 2", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "Resource.resx"));
+            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 1", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "/Rules", "Resource.resx"));
+            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 2", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "/Rules", "Resource.resx"));
 
             var projects = (await userOperations.GetProjects()).OrderBy(p => p.Id).ToArray();
 
@@ -140,8 +140,8 @@ namespace WebAppBuilder.Designer.Test
             await userOperations.RegisterUser(new("Test User", "test", "Pass9876"));
 
             var user = await userOperations.Authenticate(new("test", "Pass9876"));
-            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 1", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "Resource.resx"));
-            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 2", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "Resource.resx"));
+            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 1", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "/Rules", "Resource.resx"));
+            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 2", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "/Rules", "Resource.resx"));
 
             var projects = (await userOperations.GetProjects()).OrderBy(p => p.Id).ToArray();
 
@@ -153,6 +153,34 @@ namespace WebAppBuilder.Designer.Test
             {
                 await userOperations.Awaiting(uo => uo.GetProject(p.Id)).Should().ThrowAsync<EntityNotFoundException<Project>>();
             }
+        }
+
+        [Test]
+        public async Task GivenAnAuthenticatedUser_WhenCreateProject_ThenTheUserShouldStillAuthenticate()
+        {
+            var userOperations = ServiceProvider.GetRequiredService<IUserOperations>();
+
+            await userOperations.RegisterUser(new("Test User", "test", "Pass9876"));
+            var user = await userOperations.Authenticate(new("test", "Pass9876"));
+
+            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 1", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "/Rules", "Resource.resx"));
+
+            using var laterRequest = _serviceProvider.CreateScope();
+            await laterRequest.ServiceProvider.GetRequiredService<IUserOperations>().Awaiting(uo => uo.Authenticate(new("test", "Pass9876"))).Should().NotThrowAsync();
+        }
+
+        [Test]
+        public async Task GivenTheCurrentUser_WhenCreateProject_ThenTheUserShouldStillAuthenticate()
+        {
+            var userOperations = ServiceProvider.GetRequiredService<IUserOperations>();
+
+            await userOperations.RegisterUser(new("Test User", "test", "Pass9876"));
+            var user = await userOperations.GetCurrentUser();
+
+            await userOperations.CreateProject(new CreateProjectRequest(user.Id, "Test project 1", "http://github.com/test", "test", "test@test.hu", "Pass1234", "/Models", "/Rules", "Resource.resx"));
+
+            using var laterRequest = _serviceProvider.CreateScope();
+            await laterRequest.ServiceProvider.GetRequiredService<IUserOperations>().Awaiting(uo => uo.Authenticate(new("test", "Pass9876"))).Should().NotThrowAsync();
         }
     }
 

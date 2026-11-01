@@ -8,6 +8,8 @@
 
         public required string ViewModelsFolder { get; set; }
 
+        public required string RulesFolder { get; set; }
+
         public required string ResourcesFile { get; set; }
     }
 }

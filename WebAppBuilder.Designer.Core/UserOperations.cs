@@ -7,7 +7,7 @@ namespace WebAppBuilder.Designer.Core.UserManagement
 {
     public record AuthenticateRequest(string UserName, string Password);
     public record UserRegistrationRequest(string Name, string UserName, string Password);
-    public record CreateProjectRequest(int UserId, string Name, string RepositoryPath, string RepositoryUserName, string RepositoryUserEmail, string RepositoryUserPassword, string ViewModelsFolder, string ResourcesFile);
+    public record CreateProjectRequest(int UserId, string Name, string RepositoryPath, string RepositoryUserName, string RepositoryUserEmail, string RepositoryUserPassword, string ViewModelsFolder, string RulesFolder, string ResourcesFile);
 
     public interface IUserOperations
     {
@@ -35,7 +35,7 @@ namespace WebAppBuilder.Designer.Core.UserManagement
 
         public async Task<User> Authenticate(AuthenticateRequest authenticateRequest)
         {
-            var user = await _webAppBuilderDesignerDbContext.Users.SingleOrDefaultAsync(u => u.UserName == authenticateRequest.UserName) ?? throw new EntityNotFoundException<User>(authenticateRequest.UserName);
+            var user = await _webAppBuilderDesignerDbContext.Users.AsNoTracking().SingleOrDefaultAsync(u => u.UserName == authenticateRequest.UserName) ?? throw new EntityNotFoundException<User>(authenticateRequest.UserName);
             if (string.Equals(user.PasswordHash, Convert.ToBase64String(SHA1.HashData(Encoding.Unicode.GetBytes(authenticateRequest.Password + user.Salt))), StringComparison.Ordinal))
             {
                 user.PasswordHash = string.Empty;
@@ -47,7 +47,7 @@ namespace WebAppBuilder.Designer.Core.UserManagement
         public async Task<User> GetCurrentUser()
         {
             var userId = _loggedInUserIdProvider.Get();
-            var user = (await _webAppBuilderDesignerDbContext.Users.SingleOrDefaultAsync(u => u.Id == userId)) ?? throw new EntityNotFoundException<User>(userId);
+            var user = (await _webAppBuilderDesignerDbContext.Users.AsNoTracking().SingleOrDefaultAsync(u => u.Id == userId)) ?? throw new EntityNotFoundException<User>(userId);
             user.PasswordHash = string.Empty;
             return user;
         }
@@ -63,6 +63,7 @@ namespace WebAppBuilder.Designer.Core.UserManagement
                     Name = createProjectRequest.Name,
                     RepositoryPath = createProjectRequest.RepositoryPath,
                     ViewModelsFolder = createProjectRequest.ViewModelsFolder,
+                    RulesFolder = createProjectRequest.RulesFolder,
                     ResourcesFile = createProjectRequest.ResourcesFile
                 },
                 RepositoryUserName = createProjectRequest.RepositoryUserName,

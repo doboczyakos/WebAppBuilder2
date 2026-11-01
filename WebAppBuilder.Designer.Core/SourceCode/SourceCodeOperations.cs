@@ -8,6 +8,7 @@ using WebAppBuilder.Designer.Core.UserManagement;
 using WebAppBuilder.Designer.Core.UserManagement.Model;
 using WebAppBuilder.Designer.CSharp.Parsing;
 using WebAppBuilder.Designer.CSharp.Domain;
+using WebAppBuilder.Designer.Core.SourceCode.Rules;
 using WebAppBuilder.Designer.Core.SourceCode.ViewModels;
 
 namespace WebAppBuilder.Designer.Core.SourceCode
@@ -16,6 +17,9 @@ namespace WebAppBuilder.Designer.Core.SourceCode
     {
         Task<string[]> GetViewModels(int projectId);
         Task<ViewModelDescriptor> GetViewModel(int projectId, string name);
+        Task<RulesDocument> GetRules(int projectId, string name);
+        Task<string[]> GetRuleReferences(int projectId, string name);
+        Task<SaveRulesResult> SaveRules(SaveRulesRequest request);
         Task SaveViewModel(ViewModelDescriptor viewModelDescriptor);
     }
 
@@ -24,7 +28,7 @@ namespace WebAppBuilder.Designer.Core.SourceCode
         public required string WorkingDirectory { get; set; }
     }
 
-    public class SourceCodeOperations : ISourceCodeOperations
+    public partial class SourceCodeOperations : ISourceCodeOperations
     {
         private readonly IUserOperations _userOperations;
         private readonly IPasswordEncryptor _passwordEncryptor;
@@ -44,22 +48,21 @@ namespace WebAppBuilder.Designer.Core.SourceCode
 
         public async Task<ViewModelDescriptor> GetViewModel(int projectId, string name)
         {
+            ValidateModelName(name);
+            using var gate = await LockRepository(projectId);
             var userProject = await _userOperations.GetProject(projectId);
-            var workingDirectory = EnsureRepository(userProject, out _);
-            var viewModelFilePath = Path.Combine(Path.Combine(workingDirectory, userProject.Project.ViewModelsFolder), $"{name}.cs");
+            var workingDirectory = EnsureRepository(userProject, out var repository);
+            using var repositoryHandle = repository;
+            var viewModelFilePath = Path.Combine(workingDirectory, userProject.Project.ViewModelsFolder, $"{name}.cs");
+            if (!File.Exists(viewModelFilePath))
+                throw new FileNotFoundException("ViewModel source not found.");
 
-            string code;
-            using (var sr = new StreamReader(viewModelFilePath))
-            {
-                code = sr.ReadToEnd();
-            }
-
-            var resources = new string[] { Path.Combine(workingDirectory, userProject.Project.ResourcesFile) }.ToDictionary(resourceFileName =>
+            var code = File.ReadAllText(viewModelFilePath);
+            var resources = new[] { Path.Combine(workingDirectory, userProject.Project.ResourcesFile) }.ToDictionary(resourceFileName =>
             {
                 var resourceFile = new FileInfo(resourceFileName);
                 return resourceFile.Name.Replace(resourceFile.Extension, string.Empty);
-            },
-            resourceFileName =>
+            }, resourceFileName =>
             {
                 var resourceXmlDocument = new XmlDocument();
                 resourceXmlDocument.Load(resourceFileName);
@@ -71,19 +74,41 @@ namespace WebAppBuilder.Designer.Core.SourceCode
 
         public async Task<string[]> GetViewModels(int projectId)
         {
+            using var gate = await LockRepository(projectId);
             var userProject = await _userOperations.GetProject(projectId);
-            var workingDirectory = EnsureRepository(userProject, out _);
+            var workingDirectory = EnsureRepository(userProject, out var repository);
+            using var repositoryHandle = repository;
             var viewModelsDirectory = Path.Combine(workingDirectory, userProject.Project.ViewModelsFolder);
+            var parser = new ViewModelParser();
+            return Directory.GetFiles(viewModelsDirectory, "*.cs")
+                .Select(path => (Path: path, Model: TryParse(path)))
+                .Where(item => item.Model != null && IsFormDesignerCompatible(item.Model))
+                .Select(item => Path.GetFileNameWithoutExtension(item.Path))
+                .Order(StringComparer.Ordinal)
+                .ToArray();
 
-            var viewModelParser = new ViewModelParser();
-            return Directory.GetFiles(viewModelsDirectory, "*.cs").Where(filePath => viewModelParser.Parse(ReadFile(filePath)) != null).Select(filePath => new FileInfo(filePath)).Select(fileInfo => fileInfo.Name.Replace(fileInfo.Extension, "")).ToArray();
-
-            string ReadFile(string filePath)
+            ViewModelDefinition? TryParse(string path)
             {
-                using (var sr = new StreamReader(filePath))
-                    return sr.ReadToEnd();
+                try
+                {
+                    return parser.Parse(File.ReadAllText(path));
+                }
+                catch (InvalidOperationException)
+                {
+                    return null;
+                }
             }
         }
+
+        private static bool IsFormDesignerCompatible(ViewModelDefinition model) => model.Properties.All(property => IsSupported(property, new HashSet<string>(StringComparer.Ordinal)));
+
+        private static bool IsSupported(ViewModelPropertyDefinition property, HashSet<string> ancestors) => !property.IsCollection && property.Type switch
+        {
+            BuiltInTypeDefinition builtIn => builtIn.UIDataType.HasValue,
+            EnumTypeDefinition => true,
+            ComplexTypeDefinition complex => !ancestors.Contains(complex.Name) && complex.Properties.All(nested => IsSupported(nested, new HashSet<string>(ancestors, StringComparer.Ordinal) { complex.Name })),
+            _ => false
+        };
 
         public async Task SaveViewModel(ViewModelDescriptor viewModelDescriptor)
         {
@@ -100,9 +125,13 @@ namespace WebAppBuilder.Designer.Core.SourceCode
                     throw new ValidationException("formOperation.Name is required");
             }
 
+            ValidateModelName(viewModelDescriptor.Name);
+            using var gate = await LockRepository(viewModelDescriptor.ProjectId);
             var userProject = await _userOperations.GetProject(viewModelDescriptor.ProjectId);
             var workingDirectory = EnsureRepository(userProject, out var repository);
+            using var repositoryHandle = repository;
             var viewModelsFolder = Path.Combine(workingDirectory, userProject.Project.ViewModelsFolder);
+            var rulesFolder = Path.Combine(workingDirectory, userProject.Project.RulesFolder);
 
             var projectFileXml = new XmlDocument();
             var projectFile = new FileInfo(GetProjectFilePath(viewModelsFolder));
@@ -116,63 +145,138 @@ namespace WebAppBuilder.Designer.Core.SourceCode
             resourcesXml.Load(resourceFilePath);
             var resourceFile = new FileInfo(resourceFilePath);
             var resourcesChanged = false;
-            resourcesXml.NodeChanged += (sender, e) => { resourcesChanged = true; };
-            resourcesXml.NodeInserted += (sender, e) => { resourcesChanged = true; };
-            resourcesXml.NodeRemoved += (sender, e) => { resourcesChanged = true; };
+            resourcesXml.NodeChanged += (_, _) => resourcesChanged = true;
+            resourcesXml.NodeInserted += (_, _) => resourcesChanged = true;
+            resourcesXml.NodeRemoved += (_, _) => resourcesChanged = true;
 
             var viewModelFilePath = Path.Combine(viewModelsFolder, $"{viewModelDescriptor.Name}.cs");
-            if (File.Exists(viewModelFilePath))
-                File.Delete(viewModelFilePath);
+            var rulesFilePath = Path.Combine(rulesFolder, $"{viewModelDescriptor.Name}.Rules.g.cs");
+            var previousSource = File.Exists(viewModelFilePath) ? File.ReadAllText(viewModelFilePath) : null;
+            var renamedRules = previousSource != null && File.Exists(rulesFilePath) ? RenameRules(previousSource, viewModelDescriptor, viewModelsFolder, rulesFolder, rulesFilePath) : null;
 
-            using (var streamWriter = new StreamWriter(viewModelFilePath, false, Encoding.UTF8))
+            byte[] viewModelFileContent;
+            using (var memoryStream = new MemoryStream())
             {
-                _sourceCodeWriter.SaveViewModel(streamWriter, viewModelNamespace, hasImplicitUsings, viewModelDescriptor, resourcesXml, resourceFile.Name.Replace(resourceFile.Extension, string.Empty));
+                using (var streamWriter = new StreamWriter(memoryStream, Encoding.UTF8))
+                    _sourceCodeWriter.SaveViewModel(streamWriter, viewModelNamespace, hasImplicitUsings, viewModelDescriptor, resourcesXml, resourceFile.Name.Replace(resourceFile.Extension, string.Empty));
+                viewModelFileContent = memoryStream.ToArray();
             }
+
+            if (renamedRules != null)
+            {
+                var sources = ReadModelSources(viewModelsFolder, rulesFolder);
+                sources[viewModelFilePath] = Encoding.UTF8.GetString(viewModelFileContent).TrimStart('﻿');
+                _ = new ViewModelParser().Parse(sources[viewModelFilePath]) ?? throw new ValidationException("The saved source does not contain a ViewModel");
+
+                RulesSourceValidation.Validate(renamedRules, ReadResources(resourcesXml, resourceFilePath), rulesFilePath, sources);
+            }
+
+            File.WriteAllBytes(viewModelFilePath, viewModelFileContent);
+            if (renamedRules != null)
+                File.WriteAllText(rulesFilePath, renamedRules, new UTF8Encoding(false));
 
             if (resourcesChanged)
             {
-                if (File.Exists(resourceFilePath))
-                    File.Delete(resourceFilePath);
-
                 using var writer = new StreamWriter(resourceFilePath, false, Encoding.UTF8);
                 resourcesXml.Save(writer);
             }
 
-            CommitAndPush(await _userOperations.GetCurrentUser());
-
-            static string GetProjectFilePath(string folder)
+            Commands.Stage(repository, userProject.Project.ViewModelsFolder);
+            if (renamedRules != null)
+                Commands.Stage(repository, Path.GetRelativePath(workingDirectory, rulesFilePath).Replace('\\', '/'));
+            Commands.Stage(repository, userProject.Project.ResourcesFile);
+            var user = await _userOperations.GetCurrentUser();
+            var author = new Signature(new Identity(user.Name, userProject.RepositoryUserEmail), DateTimeOffset.Now);
+            repository.Commit("Modified in WebAppBuilder Designer", author, author);
+            repository.Network.Push(repository.Head, new PushOptions
             {
-                var projectFilePath = Directory.GetFiles(folder, "*.csproj").SingleOrDefault();
-                while (projectFilePath == null)
+                CredentialsProvider = GetCredentialsProvider(userProject.RepositoryUserName, _passwordEncryptor.Decrypt(userProject.RepositoryUserPassword)),
+                OnPushStatusError = err => throw new Exception(err.Message)
+            });
+        }
+
+        private static string? RenameRules(string previousSource, ViewModelDescriptor viewModelDescriptor, string viewModelsFolder, string rulesFolder, string rulesFilePath)
+        {
+            var previous = new ViewModelParser().Parse(previousSource);
+            if (previous == null)
+                return null;
+
+            var (renamed, deleted) = PropertyChanges(previous, viewModelDescriptor);
+            var sources = ReadModelSources(viewModelsFolder, rulesFolder);
+            var referenced = RulesSourceReferences.Referenced(sources, rulesFilePath);
+            var blocked = deleted.Where(referenced.Contains).ToArray();
+            if (blocked.Length > 0)
+                throw new ValidationException($"Rules reference {string.Join(", ", blocked)}; remove the rules first");
+
+            return renamed.Keys.Any(referenced.Contains) ? RulesSourceReferences.Rename(sources, rulesFilePath, renamed) : null;
+        }
+
+        private static (Dictionary<string, string> Renamed, List<string> Deleted) PropertyChanges(ViewModelDefinition previous, ViewModelDescriptor viewModelDescriptor)
+        {
+            var renamed = new Dictionary<string, string>(StringComparer.Ordinal);
+            var deleted = new List<string>();
+            Compare(previous.Name, previous.Properties, viewModelDescriptor.Fields);
+            return (renamed, deleted);
+
+            void Compare(string owner, ViewModelPropertyDefinition[] properties, FieldDescriptor[] fields)
+            {
+                var kept = fields.Select(field => field.OriginalName ?? field.Name).ToHashSet(StringComparer.Ordinal);
+                foreach (var property in properties)
+                    if (!kept.Contains(property.Name))
+                        deleted.Add($"{owner}.{property.Name}");
+
+                foreach (var field in fields)
                 {
-                    var parentFolder = Directory.GetParent(folder);
-                    if (parentFolder == null)
-                        throw new InvalidOperationException("Project file not found.");
-                    folder = parentFolder.FullName;
-                    projectFilePath = Directory.GetFiles(folder, "*.csproj").SingleOrDefault();
+                    if (field.OriginalName != null && field.OriginalName != field.Name)
+                        renamed[$"{owner}.{field.OriginalName}"] = field.Name;
+
+                    var property = properties.FirstOrDefault(candidate => candidate.Name == (field.OriginalName ?? field.Name));
+                    if (field.Type.ComplexType != null && property?.Type is ComplexTypeDefinition complex)
+                        Compare(complex.Name, complex.Properties, field.Type.ComplexType.Fields);
                 }
-                return projectFilePath;
             }
+        }
 
-            void CommitAndPush(User user)
+        private static Dictionary<string, string> ReadModelSources(params string[] folders)
+        {
+            var sources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var folder in folders.Where(Directory.Exists))
+                foreach (var path in Directory.GetFiles(folder, "*.cs", SearchOption.AllDirectories))
+                    if (!Path.GetRelativePath(folder, path).Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj" or ".git"))
+                        sources[path] = File.ReadAllText(path);
+            return sources;
+        }
+
+        private static string GetProjectFilePath(string folder)
+        {
+            var projectFilePath = Directory.GetFiles(folder, "*.csproj").SingleOrDefault();
+            while (projectFilePath == null)
             {
-                Commands.Stage(repository, userProject.Project.ViewModelsFolder);
-                Commands.Stage(repository, userProject.Project.ResourcesFile);
-
-                var author = new Signature(new Identity(user.Name, userProject.RepositoryUserEmail), DateTimeOffset.Now);
-                repository.Commit("Modified in WebAppBuilder Designer", author, author);
-                repository.Network.Push(repository.Head, new PushOptions
-                {
-                    CredentialsProvider = GetCredentialsProvider(userProject.RepositoryUserName, _passwordEncryptor.Decrypt(userProject.RepositoryUserPassword)),
-                    OnPushStatusError = err => throw new Exception(err.Message)
-                });
+                var parentFolder = Directory.GetParent(folder);
+                if (parentFolder == null)
+                    throw new InvalidOperationException("Project file not found.");
+                folder = parentFolder.FullName;
+                projectFilePath = Directory.GetFiles(folder, "*.csproj").SingleOrDefault();
             }
+            return projectFilePath;
+        }
+
+        private static string FolderNamespace(string folder)
+        {
+            var existing = new DirectoryInfo(folder);
+            while (!existing.Exists)
+                existing = existing.Parent!;
+            var projectFile = new FileInfo(GetProjectFilePath(existing.FullName));
+            var projectFileXml = new XmlDocument();
+            projectFileXml.Load(projectFile.FullName);
+            var rootNamespace = projectFileXml.DocumentElement?.SelectSingleNode("PropertyGroup/RootNamespace")?.InnerText ?? projectFile.Name.Replace(projectFile.Extension, string.Empty);
+            var relative = Path.GetFullPath(folder).Replace(projectFile.DirectoryName!, string.Empty).Trim(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Replace(Path.AltDirectorySeparatorChar, Path.DirectorySeparatorChar).Replace(Path.DirectorySeparatorChar, '.');
+            return relative.Length == 0 ? rootNamespace : rootNamespace + "." + relative;
         }
 
         private string EnsureRepository(UserProject userProject, out Repository repository)
         {
             var workingDirectory = Path.Combine(_sourceCodeOperationsConfiguration.WorkingDirectory, userProject.Project.Name);
-
             var isNew = false;
             var credentialsProvider = GetCredentialsProvider(userProject.RepositoryUserName, _passwordEncryptor.Decrypt(userProject.RepositoryUserPassword));
             if (!Directory.Exists(workingDirectory))

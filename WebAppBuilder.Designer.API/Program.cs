@@ -49,6 +49,7 @@ namespace WebAppBuilder.Designer.API
 
             builder.Services.AddCoreServices(builder.Configuration);
 
+            builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new() { Title = "WebAppBuilder Designer API", Version = "v1.0" });

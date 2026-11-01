@@ -1,4 +1,4 @@
-﻿using WebAppBuilder.Designer.CSharp.Domain;
+﻿using System.ComponentModel.DataAnnotations;
 using WebAppBuilder.Designer.Core.SourceCode;
 using WebAppBuilder.Designer.Core.SourceCode.Rules;
 using WebAppBuilder.Designer.Core.SourceCode.ViewModels;
@@ -55,19 +55,60 @@ namespace WebAppBuilder.Designer.API.MinimalAPI
             .RequireAuthorization()
             .WithOpenApi();
 
-            app.MapGet("/ViewModel/{projectId}/{name}", async (int projectId, string name, ISourceCodeOperations sourceCodeOperations) =>
-            {
-                return await sourceCodeOperations.GetViewModel(projectId, name);
-            })
+            app.MapGet("/ViewModel/{projectId}/{name}", (int projectId, string name, ISourceCodeOperations sourceCodeOperations) =>
+                Respond(() => sourceCodeOperations.GetViewModel(projectId, name)))
+            .RequireAuthorization()
+            .WithOpenApi();
+
+            app.MapGet("/Rules/References/{projectId}/{name}", (int projectId, string name, ISourceCodeOperations sourceCodeOperations) =>
+                Respond(() => sourceCodeOperations.GetRuleReferences(projectId, name)))
+            .RequireAuthorization()
+            .WithOpenApi();
+
+            app.MapGet("/Rules/{projectId}/{name}", (int projectId, string name, ISourceCodeOperations sourceCodeOperations) =>
+                Respond(() => sourceCodeOperations.GetRules(projectId, name)))
+            .RequireAuthorization()
+            .WithOpenApi();
+
+            app.MapPost("/Rules", (SaveRulesRequest saveRulesRequest, ISourceCodeOperations sourceCodeOperations) =>
+                Respond(() => sourceCodeOperations.SaveRules(saveRulesRequest)))
             .RequireAuthorization()
             .WithOpenApi();
 
             app.MapPost("/ViewModel", async (ViewModelDescriptor viewModelDescriptor, ISourceCodeOperations sourceCodeOperations) =>
             {
-                await sourceCodeOperations.SaveViewModel(viewModelDescriptor);
+                try
+                {
+                    await sourceCodeOperations.SaveViewModel(viewModelDescriptor);
+                    return Results.NoContent();
+                }
+                catch (ValidationException ex)
+                {
+                    return Results.BadRequest(new { message = ex.Message });
+                }
             })
             .RequireAuthorization()
             .WithOpenApi();
+        }
+
+        private static async Task<IResult> Respond<T>(Func<Task<T>> operation)
+        {
+            try
+            {
+                return Results.Ok(await operation());
+            }
+            catch (RulesSourceConflictException ex)
+            {
+                return Results.Conflict(new { message = ex.Message });
+            }
+            catch (Exception ex) when (ex is ValidationException or ArgumentException)
+            {
+                return Results.BadRequest(new { message = ex.Message });
+            }
+            catch (FileNotFoundException)
+            {
+                return Results.NotFound();
+            }
         }
     }
 }
