@@ -7,7 +7,7 @@ import { By } from '@angular/platform-browser';
 describe('PromptComponent', () => {
   let component: PromptComponent;
   let fixture: ComponentFixture<PromptComponent>;
-  let dialogRefSpy: jasmine.SpyObj<DialogRef<String | null>>;
+  let dialogRefSpy: jasmine.SpyObj<DialogRef<String | true | null>>;
 
   beforeEach(async () => {
     dialogRefSpy = jasmine.createSpyObj('DialogRef', ['close']);
@@ -68,5 +68,20 @@ describe('PromptComponent', () => {
     fixture.detectChanges();
 
     expect(component.value).toBe('Test Value');
+  });
+
+  it('should close dialog with true when okClicked in confirmation mode', () => {
+    component.data = { message: 'Discard the changes?' };
+    component.okClicked();
+
+    expect(dialogRefSpy.close).toHaveBeenCalledWith(true);
+  });
+
+  it('should show the message instead of the input in confirmation mode', () => {
+    component.data = { header: 'Discard changes', message: 'Discard the changes?' };
+    fixture.detectChanges();
+
+    expect(fixture.debugElement.query(By.css('input'))).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Discard the changes?');
   });
 });

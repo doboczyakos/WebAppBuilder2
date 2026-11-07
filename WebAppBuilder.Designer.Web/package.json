@@ -6,7 +6,11 @@
     "start": "ng serve --host=127.0.0.1",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:rules:core": "tsc -p tsconfig.rules-core.json && node --test scripts/rules-core-tests.cjs scripts/rules-program-tests.cjs",
+    "test:rules": "ng test --watch=false --browsers=ChromeHeadless --include=src/app/rules-designer/**/*.spec.ts",
+    "test:rules:roundtrip": "dotnet test ../WebAppBuilder.Designer.Test/WebAppBuilder.Designer.Test.csproj --filter FullyQualifiedName~RulesCSharpReaderTests",
+    "test:rules:syntax": "node scripts/check-rules-syntax.cjs"
   },
   "private": true,
   "dependencies": {
@@ -22,6 +26,7 @@
     "@fortawesome/angular-fontawesome": "^0.14.1",
     "@fortawesome/fontawesome-svg-core": "^6.4.2",
     "@fortawesome/free-solid-svg-icons": "^6.4.2",
+    "blockly": "13.1.1",
     "jest-editor-support": "*",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

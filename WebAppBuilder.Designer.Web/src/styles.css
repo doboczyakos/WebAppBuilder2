@@ -16,3 +16,7 @@ ul.nav-tabs li a.nav-link {
     height: 80%;
     width: 100%;
 }
+.blocklyText.ruler-type-label {
+  fill: rgba(255, 255, 255, 0.72);
+  font-size: 9pt;
+}

@@ -13,7 +13,7 @@ export class PromptComponent {
   data = inject(DIALOG_DATA);
   value?: String;
 
-  constructor(public dialogRef: DialogRef<String | null>) {
+  constructor(public dialogRef: DialogRef<String | true | null>) {
   }
 
   getValidationError() {
@@ -23,7 +23,9 @@ export class PromptComponent {
   }
 
   okClicked() {
-    if (this.value && !this.getValidationError())
+    if (this.data.message)
+      this.dialogRef.close(true);
+    else if (this.value && !this.getValidationError())
       this.dialogRef.close(this.value);
     return false;
   }

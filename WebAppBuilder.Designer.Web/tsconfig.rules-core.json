@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "target": "ES2022",
+    "module": "CommonJS",
+    "strict": true,
+    "skipLibCheck": false,
+    "lib": [
+      "ES2022"
+    ],
+    "types": [],
+    "outDir": ".rules-test-build",
+    "rootDir": "..",
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "files": [
+    "src/app/rules-designer/rules-types.ts",
+    "src/app/rules-designer/rules-semantics.ts",
+    "src/app/rules-designer/rules-workspace-document.ts",
+    "src/app/rules-designer/rules-structure.ts",
+    "src/app/rules-designer/testing/rules-fixture.ts",
+    "src/app/rules-designer/blockly/rules-program-adapter.ts"
+  ]
+}

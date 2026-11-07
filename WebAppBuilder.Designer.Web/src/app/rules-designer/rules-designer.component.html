@@ -1,0 +1,114 @@
+<div class="rules-designer">
+  @if (errorMessage) {
+    <div class="alert alert-danger py-2 mb-0" role="alert">{{errorMessage}}</div>
+  }
+  @if (modelWarnings.length) {
+    <div class="alert alert-warning py-2 mb-0">
+      @for (message of modelWarnings; track $index) { <div>{{message}}</div> }
+    </div>
+  }
+  @if (hasCustomRules) {
+    <div class="alert alert-warning py-2 mb-0">Additional server-side rules are configured. The editor shows the designer-managed rules; runtime behavior also includes those extensions.</div>
+  }
+
+  <div class="rules-layout">
+    <section class="card editor-card">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+        @if (isLoading || isSaving) {
+          <span class="spinner-border spinner-border-sm" [attr.aria-label]="isSaving ? 'Saving' : 'Loading'"></span>
+        }
+        @if (hasChanges) {
+          <span class="badge text-bg-warning">Unsaved changes</span>
+        }
+        @if (selectedViewModel && !isLoading) {
+          @if (diagnostics.length === 0) {
+            <span class="badge text-bg-success">Valid</span>
+          } @else {
+            <span class="badge text-bg-danger">{{diagnostics.length}} {{diagnostics.length === 1 ? 'issue' : 'issues'}}</span>
+          }
+        }
+        <div class="btn-group btn-group-sm ms-auto" role="group" aria-label="Workspace commands">
+          <button type="button" class="btn btn-outline-secondary" (click)="cleanUpWorkspace()">Arrange</button>
+          <button type="button" class="btn btn-outline-secondary" (click)="zoomToFit()">Fit</button>
+          <button type="button" class="btn btn-outline-danger" (click)="resetWorkspace()">Reset</button>
+        </div>
+      </div>
+      <div #blocklyHost class="blockly-host"></div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="card">
+        <div class="card-header d-flex align-items-center">
+          <strong>Diagnostics</strong>
+          <span class="badge text-bg-secondary ms-auto">{{diagnostics.length}}</span>
+        </div>
+        <div class="list-group list-group-flush diagnostics-list">
+          @for (diagnostic of diagnostics; track $index) {
+            <button
+              type="button"
+              class="list-group-item list-group-item-action small"
+              [class.list-group-item-danger]="diagnostic.severity === 'error'"
+              [class.list-group-item-warning]="diagnostic.severity === 'warning'"
+              (click)="focusDiagnostic(diagnostic)">
+              {{diagnostic.message}}
+            </button>
+          } @empty {
+            <div class="list-group-item small text-success">No validation errors.</div>
+          }
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header d-flex align-items-center">
+          <strong>Resources</strong>
+          <span class="badge text-bg-secondary ms-auto">{{resources.length}}</span>
+        </div>
+        <div #resourcesList class="list-group list-group-flush resources-list">
+          @for (resource of resources; track resource.id) {
+            <div class="list-group-item" [class.list-group-item-primary]="resource.id === selectedResourceId">
+              <button type="button" class="btn btn-link btn-sm p-0 small fw-semibold text-decoration-none" (click)="selectResource(resource)">{{resource.key}}</button>
+              <textarea class="form-control form-control-sm resource-text" rows="2" [attr.data-id]="resource.id" [attr.aria-label]="resource.key" [value]="resource.text" (input)="updateResourceText(resource.id, $any($event.target).value)"></textarea>
+            </div>
+          } @empty {
+            <div class="list-group-item small text-secondary">
+              No resources yet. Validation, ERROR and ListItem blocks come with a resource block; its text is edited here.
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header d-flex align-items-center collapsible" (click)="showProgram = !showProgram">
+          <span class="text-secondary me-2">{{showProgram ? '▾' : '▸'}}</span>
+          <strong>Rules model</strong>
+          <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" (click)="copyProgram(); $event.stopPropagation()" [disabled]="!programJson">Copy</button>
+        </div>
+        @if (showProgram) {
+          <textarea class="form-control workspace-json" readonly [value]="programJson" aria-label="Rules model"></textarea>
+          @if (savedCommit) { <div class="card-footer small text-secondary">Local commit: {{savedCommit}}</div> }
+        }
+      </section>
+
+      <section class="card">
+        <div class="card-header d-flex align-items-center collapsible" (click)="showWorkspace = !showWorkspace">
+          <span class="text-secondary me-2">{{showWorkspace ? '▾' : '▸'}}</span>
+          <strong>Workspace JSON</strong>
+          <div class="btn-group btn-group-sm ms-auto" (click)="$event.stopPropagation()">
+            <button type="button" class="btn btn-outline-secondary" (click)="copyJson()">Copy</button>
+            <button type="button" class="btn btn-outline-secondary" (click)="exportJson()">Export</button>
+            <label class="btn btn-outline-secondary mb-0">
+              Import
+              <input type="file" class="d-none" accept="application/json,.json" (change)="importJson($event)" />
+            </label>
+          </div>
+        </div>
+        @if (showWorkspace) {
+          <textarea class="form-control workspace-json" readonly [value]="workspaceJson"></textarea>
+          <div class="card-footer small text-secondary">
+            Workspace JSON is a local editor backup. Save sends the rules model to the server; reopening rebuilds the editor from the saved rules.
+          </div>
+        }
+      </section>
+    </aside>
+  </div>
+</div>

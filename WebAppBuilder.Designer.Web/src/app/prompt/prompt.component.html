@@ -3,7 +3,8 @@
       <h4 class="card-header">{{data.header}}</h4>
       <div class="card-body">
         <form>
-          <div class="mb-3">
+          <p class="mb-3" *ngIf="data.message">{{data.message}}</p>
+          <div class="mb-3" *ngIf="!data.message">
             <label class="form-label">{{data.label}}</label>
             <input name="value" #valueInput="ngModel" type="text" class="form-control" [ngClass]="{ 'is-invalid': valueInput.invalid || getValidationError() }" [(ngModel)]="value" required maxlength="100" />
             <div class="invalid-feedback" *ngIf="getValidationError()">{{getValidationError()}}</div>

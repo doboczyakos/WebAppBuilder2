@@ -1,0 +1,86 @@
+.rules-designer {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.rules-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.editor-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.blockly-host {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.sidebar > .card {
+  flex: none;
+}
+
+.card-header.collapsible {
+  cursor: pointer;
+  user-select: none;
+}
+
+.diagnostics-list {
+  max-height: 15rem;
+  overflow: auto;
+}
+
+.workspace-json {
+  min-height: 12rem;
+  border: 0;
+  border-radius: 0;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: .75rem;
+}
+
+@media (max-width: 1100px) {
+  .rules-designer {
+    height: auto;
+  }
+
+  .rules-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .blockly-host {
+    flex: none;
+    height: 38rem;
+  }
+}
+
+.resources-list {
+  max-height: 18rem;
+  overflow: auto;
+}
+
+.resource-text {
+  resize: vertical;
+  font-size: .8rem;
+}
