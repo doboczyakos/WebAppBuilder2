@@ -1,5 +1,9 @@
 @import '@angular/cdk/overlay-prebuilt.css';
 
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     padding-top: 3.5rem;
 }

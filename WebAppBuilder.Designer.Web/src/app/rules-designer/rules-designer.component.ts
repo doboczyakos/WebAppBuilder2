@@ -150,7 +150,6 @@ export class RulesDesignerComponent implements OnChanges, OnDestroy {
         if (version !== this.requestVersion || this.destroyed)
           return;
         this.isSaving = false;
-        this.errorMessage = error.error?.message ?? 'The rules could not be saved. Your draft is still in the editor.';
         done.error(error);
       }
     });

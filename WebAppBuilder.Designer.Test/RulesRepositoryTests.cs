@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Xml;
 using FluentAssertions;
 using LibGit2Sharp;
 using Microsoft.Extensions.Options;
@@ -18,6 +19,7 @@ namespace WebAppBuilder.Designer.Test
     {
         private string _folder = null!;
         private SourceCodeOperations _operations = null!;
+        private ISourceCodeWriter _writer = null!;
         private RulesProgram _program = null!;
         private string WorkingRepository => Path.Combine(_folder, "work", "DemoProject");
 
@@ -30,8 +32,8 @@ namespace WebAppBuilder.Designer.Test
             _program = new RulesProgram(
             [
                 new FieldRuleStatement(
-                    new ReferenceRuleExpression(new("System.Int32"), "model", ["Value8"]),
-                    [new SetValueRuleOperation(new ConstantRuleExpression(new("System.Int32"), "5"))])
+                    new ReferenceRuleExpression(new(RulesType.Int32), "model", ["Value8"]),
+                    [new SetValueRuleOperation(new ConstantRuleExpression(new(RulesType.Int32), "5"))])
             ]);
 
             var remote = Path.Combine(_folder, "remote.git");
@@ -91,7 +93,8 @@ namespace WebAppBuilder.Designer.Test
             {
                 WorkingDirectory = Path.Combine(_folder, "work")
             });
-            _operations = new(users, passwords, configuration, new SourceCodeReader(), Substitute.For<ISourceCodeWriter>());
+            _writer = Substitute.For<ISourceCodeWriter>();
+            _operations = new(users, passwords, configuration, new SourceCodeReader(), _writer);
         }
 
         [TearDown]
@@ -136,9 +139,9 @@ namespace WebAppBuilder.Designer.Test
         public async Task GivenARulesProgramWithAMessage_WhenSavedAndReloaded_ThenTheResourceShouldBeCommittedAndReadBack()
         {
             var before = await _operations.GetRules(1, "RoundTripModel");
-            var message = new MessageRuleExpression(new("System.String"), "Value8Range", "Value8 must be between 1 and 9.");
-            var range = new RangeRuleOperation(new ConstantRuleExpression(new("System.Int32"), "1"), new ConstantRuleExpression(new("System.Int32"), "9"), message);
-            var program = new RulesProgram([new FieldRuleStatement(new ReferenceRuleExpression(new("System.Int32"), "model", ["Value8"]), [range])]);
+            var message = new ResourceRuleExpression(new(RulesType.String), "Value8Range", "Value8 must be between 1 and 9.");
+            var range = new RangeRuleOperation(new ConstantRuleExpression(new(RulesType.Int32), "1"), new ConstantRuleExpression(new(RulesType.Int32), "9"), message);
+            var program = new RulesProgram([new FieldRuleStatement(new ReferenceRuleExpression(new(RulesType.Int32), "model", ["Value8"]), [range])]);
 
             var saved = await _operations.SaveRules(new(1, "RoundTripModel", program, before.Revision));
             var after = await _operations.GetRules(1, "RoundTripModel");
@@ -163,6 +166,51 @@ namespace WebAppBuilder.Designer.Test
         }
 
         [Test]
+        public async Task GivenAMessageTextChangedSinceLoading_WhenSavedWithTheOldRevision_ThenAConflictShouldBeReported()
+        {
+            var loaded = await _operations.GetRules(1, "RoundTripModel");
+            var first = await _operations.SaveRules(new(1, "RoundTripModel", Ranged("Old text."), loaded.Revision));
+            await _operations.SaveRules(new(1, "RoundTripModel", Ranged("New text."), first.Revision));
+
+            var save = () => _operations.SaveRules(new(1, "RoundTripModel", Ranged("Old text."), first.Revision));
+
+            await save.Should().ThrowAsync<RulesSourceConflictException>();
+            ((RangeRuleOperation)((FieldRuleStatement)(await _operations.GetRules(1, "RoundTripModel")).Program.Statements[0]).Operations[0]).Message.Should().Be(new ResourceRuleExpression(new(RulesType.String), "Value8Range", "New text."));
+
+            static RulesProgram Ranged(string text) => new(
+            [
+                new FieldRuleStatement(
+                    new ReferenceRuleExpression(new(RulesType.Int32), "model", ["Value8"]),
+                    [new RangeRuleOperation(new ConstantRuleExpression(new(RulesType.Int32), "1"), new ConstantRuleExpression(new(RulesType.Int32), "9"), new ResourceRuleExpression(new(RulesType.String), "Value8Range", text))])
+            ]);
+        }
+
+        [Test]
+        public async Task GivenRulesUsingAProperty_WhenItsTypeChanges_ThenTheViewModelSaveShouldBeRejected()
+        {
+            var loaded = await _operations.GetRules(1, "RoundTripModel");
+            await _operations.SaveRules(new(1, "RoundTripModel", _program, loaded.Revision));
+            var modelFile = Path.Combine(WorkingRepository, "Models", "RoundTripModel.cs");
+            var rulesFile = Path.Combine(WorkingRepository, "Rules", "RoundTripModel.Rules.g.cs");
+            var model = File.ReadAllText(modelFile);
+            var rules = File.ReadAllText(rulesFile);
+            _writer.When(writer => writer.SaveViewModel(Arg.Any<StreamWriter>(), Arg.Any<string>(), Arg.Any<bool>(), Arg.Any<ViewModelDescriptor>(), Arg.Any<XmlDocument>(), Arg.Any<string>()))
+                .Do(call => call.Arg<StreamWriter>().Write(model.Replace("System.Int32 Value8", "System.String Value8")));
+            var viewModel = new ViewModelDescriptor
+            {
+                ProjectId = 1,
+                Name = "RoundTripModel",
+                Fields = [new FieldDescriptor { Name = "Value8", OriginalName = "Value8", Type = new FieldType(), Properties = new FieldProperties() }]
+            };
+
+            var save = () => _operations.SaveViewModel(viewModel);
+
+            await save.Should().ThrowAsync<ValidationException>();
+            File.ReadAllText(modelFile).Should().Be(model);
+            File.ReadAllText(rulesFile).Should().Be(rules);
+        }
+
+        [Test]
         public async Task GivenADirtyWorkingRepository_WhenSaved_ThenAConflictShouldBeReported()
         {
             var before = await _operations.GetRules(1, "RoundTripModel");
@@ -171,6 +219,27 @@ namespace WebAppBuilder.Designer.Test
             var save = () => _operations.SaveRules(new(1, "RoundTripModel", _program, before.Revision));
 
             await save.Should().ThrowAsync<RulesSourceConflictException>();
+        }
+
+        [Test]
+        public async Task GivenRulesCheckedOutWithCrlfLineEndings_WhenSavedUnchanged_ThenNothingShouldBeCommittedAndTheRevisionKept()
+        {
+            var loaded = await _operations.GetRules(1, "RoundTripModel");
+            var committed = await _operations.SaveRules(new(1, "RoundTripModel", _program, loaded.Revision));
+            var rulesFile = Path.Combine(WorkingRepository, "Rules", "RoundTripModel.Rules.g.cs");
+            using (var repository = new Repository(WorkingRepository))
+            {
+                repository.Config.Set("core.autocrlf", true);
+                File.Delete(rulesFile);
+                repository.CheckoutPaths("HEAD", ["Rules/RoundTripModel.Rules.g.cs"], new CheckoutOptions { CheckoutModifiers = CheckoutModifiers.Force });
+            }
+            var reloaded = await _operations.GetRules(1, "RoundTripModel");
+
+            var saved = await _operations.SaveRules(new(1, "RoundTripModel", _program, reloaded.Revision));
+
+            saved.CommitId.Should().Be(committed.CommitId);
+            saved.Revision.Should().Be(reloaded.Revision);
+            File.ReadAllText(rulesFile).Should().Contain("\r\n");
         }
 
         [TestCase("")]

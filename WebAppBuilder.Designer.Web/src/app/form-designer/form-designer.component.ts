@@ -8,28 +8,35 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faAlignJustify, faCalendar, faCalendarDays, faChevronDown, faCircleDot, faClock, faHashtag, faLock, faSquareCheck, faStopwatch, faT, faX, faPlus, faTachographDigital } from '@fortawesome/free-solid-svg-icons';
 import { FormsModule, NgForm } from '@angular/forms';
 import { PromptComponent } from '../prompt/prompt.component';
+import { Observable, of } from 'rxjs';
+import { RulesDesignerComponent } from '../rules-designer/rules-designer.component';
 
 @Component({
   templateUrl: './form-designer.component.html',
   styleUrl: './form-designer.component.css',
   standalone: true,
-  imports: [CdkDropList, CdkDropListGroup, CdkDrag, CdkDragPlaceholder, CommonModule, FontAwesomeModule, FormsModule]
+  imports: [CdkDropList, CdkDropListGroup, CdkDrag, CdkDragPlaceholder, CommonModule, FontAwesomeModule, FormsModule, RulesDesignerComponent]
 })
 export class FormDesignerComponent {
   public projects?: Project[];
   public selectedProject?: Project;
-  public viewModels?: String[];
+  public viewModels?: string[];
   public selectedViewModel?: ViewModelDescriptor;
   public selectedField?: FieldDescriptor;
   public selectedComplexType?: ComplexModelDescriptor;
   public selectedFormOperation?: FormOperationDescriptor;
-  private savedViewModelSnapshot?: String;
+  private savedViewModelSnapshot?: string;
 
   public isInErrorState = false;
+  public ruleReferences: string[] = [];
+  public errorMessage?: string;
+  public view: 'form' | 'rules' = 'form';
+  public rulesVersion = 0;
 
   @ViewChild("selectedFieldForm") selectedFieldForm!: NgForm;
   @ViewChild("selectedFormOperationForm") selectedFormOperationForm!: NgForm;
   @ViewChild("propertiesOptionsTextarea") propertiesOptionsTextarea: ElementRef<HTMLTextAreaElement> | undefined;
+  @ViewChild("rulesDesigner") rulesDesigner: { canDeactivate(): Observable<boolean>; hasChanges: boolean; canSave: boolean; save(): Observable<void> } | undefined;
 
   faX = faX;
   faPlus = faPlus;
@@ -52,6 +59,14 @@ export class FormDesignerComponent {
     return Object.values(Operation).filter(value => typeof value === "string");
   }
 
+  public get canEditRules() {
+    return !!this.selectedViewModel && !!this.savedViewModelSnapshot;
+  }
+
+  public get isRulesView() {
+    return this.view == 'rules' && this.canEditRules;
+  }
+
   constructor(private designerService: DesignerService, private dialog: Dialog) {
   }
 
@@ -63,14 +78,18 @@ export class FormDesignerComponent {
   }
 
   projectSelected(id: number) {
-    const filteredProjects = this.projects?.filter(p => p.id == id);
-    if (filteredProjects && filteredProjects.length > 0) {
-      this.selectedProject = filteredProjects[0];
-      this.designerService.getViewModels(this.selectedProject.id).subscribe({
-        next: (data) => { this.isInErrorState = false; this.clearSelected(); delete this.selectedViewModel; this.viewModels = data; },
-        error: (error) => { console.error(error); this.isInErrorState = true; this.clearSelected(); delete this.selectedViewModel; this.viewModels = undefined; }
-      });
-    }
+    this.canLeaveRules().subscribe(canLeave => {
+      if (!canLeave)
+        return;
+      const filteredProjects = this.projects?.filter(p => p.id == id);
+      if (filteredProjects && filteredProjects.length > 0) {
+        this.selectedProject = filteredProjects[0];
+        this.designerService.getViewModels(this.selectedProject.id).subscribe({
+          next: (data) => { this.isInErrorState = false; this.clearSelected(); delete this.selectedViewModel; this.viewModels = data; },
+          error: (error) => { console.error(error); this.isInErrorState = true; this.clearSelected(); delete this.selectedViewModel; this.viewModels = undefined; }
+        });
+      }
+    });
   }
 
   addNewViewModel() {
@@ -79,16 +98,17 @@ export class FormDesignerComponent {
         data: {
           header: "New ViewModel",
           label: "Name",
-          validate: (value: String) => { return !this.viewModels || this.viewModels.filter(vm => vm.toLowerCase() == value.toLowerCase()).length == 0 ? null : "ViewModel's name must be unique"; }
+          validate: (value: string) => { return !this.viewModels || this.viewModels.filter(vm => vm.toLowerCase() == value.toLowerCase()).length == 0 ? null : "ViewModel's name must be unique"; }
         }
       });
       dialogRef.closed.subscribe(result => {
         if (this.selectedProject && this.viewModels && result) {
-          const viewModelName = result as String;
+          const viewModelName = result as string;
           this.viewModels.push(viewModelName);
           this.clearSelected();
           this.selectedViewModel = { projectId: this.selectedProject.id, name: viewModelName, fields: [] as FieldDescriptor[], operations: [] as FormOperationDescriptor[] } as ViewModelDescriptor;
           this.savedViewModelSnapshot = "";
+          this.ruleReferences = [];
         }
       });
       return dialogRef;
@@ -96,8 +116,10 @@ export class FormDesignerComponent {
     return null;
   }
 
-  viewModelSelected(name: String) {
-    if (this.selectedProject) {
+  viewModelSelected(name: string) {
+    this.canLeaveRules().subscribe(canLeave => {
+      if (!canLeave || !this.selectedProject)
+        return;
       if (this.selectedViewModel && this.viewModels && !this.savedViewModelSnapshot) {
         const selectedViewModelIndex = this.viewModels.indexOf(this.selectedViewModel.name);
         if (selectedViewModelIndex >= 0)
@@ -107,25 +129,72 @@ export class FormDesignerComponent {
         next: (data) => {
           this.isInErrorState = false;
           this.clearSelected();
+          this.markOriginalNames(data);
           this.selectedViewModel = data;
           this.savedViewModelSnapshot = JSON.stringify(this.selectedViewModel);
+          this.loadRuleReferences();
         },
         error: (error) => { console.error(error); this.isInErrorState = true; this.clearSelected(); delete this.selectedViewModel; delete this.savedViewModelSnapshot; }
       });
-    }
+    });
   }
 
   saveViewModel() {
-    if (this.isSelectedFieldFormValid() && this.isSelectedFormOperationFormValid() && this.selectedViewModel) {
+    if (!this.canSaveSelected() || !this.selectedViewModel)
+      return;
+    const rules = this.rulesDesigner;
+    (rules?.hasChanges ? rules.save() : of(undefined)).subscribe({
+      next: () => this.saveViewModelDefinition(),
+      error: (error) => { console.error(error); this.errorMessage = error.error?.message ?? error.message ?? "The rules could not be saved"; }
+    });
+  }
+
+  canSaveSelected() {
+    const rules = this.rulesDesigner;
+    return this.isSelectedFieldFormValid() && this.isSelectedFormOperationFormValid() && (!rules?.hasChanges || rules.canSave);
+  }
+
+  private saveViewModelDefinition() {
+    if (this.selectedViewModel && this.savedViewModelSnapshot != JSON.stringify(this.selectedViewModel)) {
       this.designerService.saveViewModel(this.selectedViewModel).subscribe({
-        next: () => this.savedViewModelSnapshot = JSON.stringify(this.selectedViewModel),
+        next: () => {
+          delete this.errorMessage;
+          this.markOriginalNames(this.selectedViewModel!);
+          this.savedViewModelSnapshot = JSON.stringify(this.selectedViewModel);
+          this.rulesVersion++;
+          this.loadRuleReferences();
+        },
+        error: (error) => { console.error(error); this.errorMessage = error.error?.message ?? "The ViewModel could not be saved"; }
+      });
+    } else {
+      this.loadRuleReferences();
+    }
+  }
+
+  canLeaveRules() {
+    return this.rulesDesigner?.canDeactivate() ?? of(true);
+  }
+
+  markOriginalNames(model: ComplexModelDescriptor) {
+    for (const field of model.fields) {
+      field.originalName = field.name;
+      if (field.type.complexType)
+        this.markOriginalNames(field.type.complexType);
+    }
+  }
+
+  loadRuleReferences() {
+    this.ruleReferences = [];
+    if (this.selectedProject && this.selectedViewModel && this.savedViewModelSnapshot) {
+      this.designerService.getRuleReferences(this.selectedProject.id, this.selectedViewModel.name).subscribe({
+        next: (references) => this.ruleReferences = references,
         error: (error) => console.error(error)
       });
     }
   }
 
-  hasViewModelChanges(viewModel?: String | undefined) {
-    return (!viewModel || this.selectedViewModel?.name == viewModel) && this.savedViewModelSnapshot != JSON.stringify(this.selectedViewModel);
+  hasViewModelChanges(viewModel?: string | undefined) {
+    return (!viewModel || this.selectedViewModel?.name == viewModel) && (this.savedViewModelSnapshot != JSON.stringify(this.selectedViewModel) || this.rulesDesigner?.hasChanges === true);
   }
 
   isFormControl(controlType: ControlType) {
@@ -227,6 +296,13 @@ export class FormDesignerComponent {
 
   removeField(field: FieldDescriptor, containingComplexType?: ComplexModelDescriptor) {
     if (this.selectedViewModel) {
+      const reference = `${containingComplexType?.name ?? this.selectedViewModel.name}.${field.originalName ?? field.name}`;
+      const complexTypeName = field.type.complexType?.name;
+      if (this.ruleReferences.includes(reference) || complexTypeName && this.ruleReferences.some(r => r.startsWith(complexTypeName + "."))) {
+        this.errorMessage = `${reference} is referenced by rules; remove the rules first`;
+        return;
+      }
+      delete this.errorMessage;
       if (field == this.selectedField || field.type.complexType == this.selectedComplexType)
         this.clearSelected();
       const fieldIndex = (containingComplexType ?? this.selectedViewModel).fields.indexOf(field);

@@ -24,10 +24,6 @@ export class DesignerService {
     return this.http.get<ViewModelDescriptor>(`${config.apiUrl}/ViewModel/${projectId}/${name}`);
   }
 
-  getRuleViewModels(projectId: number): Observable<string[]> {
-    return this.http.get<string[]>(`${config.apiUrl}/Rules/ViewModels/${projectId}`);
-  }
-
   getRuleReferences(projectId: number, name: string): Observable<string[]> {
     return this.http.get<string[]>(`${config.apiUrl}/Rules/References/${projectId}/${encodeURIComponent(name)}`);
   }

@@ -153,6 +153,7 @@ namespace WebAppBuilder.Designer.Core.SourceCode
             var rulesFilePath = Path.Combine(rulesFolder, $"{viewModelDescriptor.Name}.Rules.g.cs");
             var previousSource = File.Exists(viewModelFilePath) ? File.ReadAllText(viewModelFilePath) : null;
             var renamedRules = previousSource != null && File.Exists(rulesFilePath) ? RenameRules(previousSource, viewModelDescriptor, viewModelsFolder, rulesFolder, rulesFilePath) : null;
+            var rulesSource = renamedRules ?? (File.Exists(rulesFilePath) ? File.ReadAllText(rulesFilePath) : null);
 
             byte[] viewModelFileContent;
             using (var memoryStream = new MemoryStream())
@@ -162,13 +163,20 @@ namespace WebAppBuilder.Designer.Core.SourceCode
                 viewModelFileContent = memoryStream.ToArray();
             }
 
-            if (renamedRules != null)
+            if (rulesSource != null)
             {
                 var sources = ReadModelSources(viewModelsFolder, rulesFolder);
                 sources[viewModelFilePath] = Encoding.UTF8.GetString(viewModelFileContent).TrimStart('﻿');
                 _ = new ViewModelParser().Parse(sources[viewModelFilePath]) ?? throw new ValidationException("The saved source does not contain a ViewModel");
 
-                RulesSourceValidation.Validate(renamedRules, ReadResources(resourcesXml, resourceFilePath), rulesFilePath, sources);
+                try
+                {
+                    RulesSourceValidation.Validate(rulesSource, ReadResources(resourcesXml, resourceFilePath), rulesFilePath, sources);
+                }
+                catch (ArgumentException error)
+                {
+                    throw new ValidationException("The rules are not valid with the changed ViewModel: " + error.Message);
+                }
             }
 
             File.WriteAllBytes(viewModelFilePath, viewModelFileContent);

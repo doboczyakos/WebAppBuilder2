@@ -1,12 +1,16 @@
 <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-light pb-0">
     <div class="container-fluid below-fixed-navbar">
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="nav nav-tabs w-100">
+            <ul class="nav nav-tabs flex-grow-1">
                 <li class="nav-item me-3" *ngFor="let project of projects">
                     <a class="nav-link" [ngClass]="{ 'active': selectedProject?.id == project.id }" href="#"
                         (click)="projectSelected(project.id)">{{project.name}}</a>
                 </li>
             </ul>
+                <div class="btn-group btn-group-sm ms-3" role="group" aria-label="Designer view" *ngIf="canEditRules">
+                    <button type="button" class="btn" [ngClass]="view === 'form' ? 'btn-secondary' : 'btn-outline-secondary'" (click)="view = 'form'">Form</button>
+                    <button type="button" class="btn" [ngClass]="view === 'rules' ? 'btn-secondary' : 'btn-outline-secondary'" (click)="view = 'rules'">Rules</button>
+                </div>
         </div>
     </div>
 </nav>
@@ -17,7 +21,11 @@
     </div>
 </div>
 
-<div class="container-fluid" *ngIf="selectedProject" [ngClass]="{ 'below-fixed-navbar': !isInErrorState }">
+<div class="container below-fixed-navbar" *ngIf="errorMessage">
+    <div class="alert alert-danger" role="alert">{{errorMessage}}</div>
+</div>
+
+<div class="container-fluid" *ngIf="selectedProject" [ngClass]="{ 'below-fixed-navbar': !isInErrorState && !errorMessage }">
     <div class="row designer" cdkDropListGroup>
         <div class="col-2 border border-secondary-subtle rounded-1 position-fixed pt-3">
             <div *ngIf="viewModels">
@@ -29,8 +37,8 @@
                                 <a class="nav-link" [ngClass]="{ 'active': selectedViewModel?.name == viewModel }" href="#" (click)="viewModelSelected(viewModel)"><small><small>{{viewModel}}</small></small></a>
                             </div>
                             <div class="col-2 pt-2">
-                                <a href="#" (click)="saveViewModel()" *ngIf="hasViewModelChanges(viewModel)" [ngClass]="{ 'disabled': !isSelectedFieldFormValid() }">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" [attr.fill]="isSelectedFieldFormValid() ? '#4444AA' : '#AAAAAA'"
+                                <a href="#" (click)="saveViewModel()" *ngIf="hasViewModelChanges(viewModel)" [ngClass]="{ 'disabled': !canSaveSelected() }">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" [attr.fill]="canSaveSelected() ? '#4444AA' : '#AAAAAA'"
                                         class="bi bi-floppy" viewBox="0 0 16 16">
                                         <path d="M11 2H9v3h2z"></path>
                                         <path d="M1.5 0h11.586a1.5 1.5 0 0 1 1.06.44l1.415 1.414A1.5 1.5 0 0 1 16 2.914V14.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13A1.5 1.5 0 0 1 1.5 0M1 1.5v13a.5.5 0 0 0 .5.5H2v-4.5A1.5 1.5 0 0 1 3.5 9h9a1.5 1.5 0 0 1 1.5 1.5V15h.5a.5.5 0 0 0 .5-.5V2.914a.5.5 0 0 0-.146-.353l-1.415-1.415A.5.5 0 0 0 13.086 1H13v4.5A1.5 1.5 0 0 1 11.5 7h-7A1.5 1.5 0 0 1 3 5.5V1H1.5a.5.5 0 0 0-.5.5m3 4a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V1H4zM3 15h10v-4.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5z"></path>
@@ -42,7 +50,7 @@
                 </ul>
             </div>
         </div>
-        <div class="col-2 offset-2 border border-secondary-subtle rounded-1 overflow-hidden position-fixed" cdkDropList [cdkDropListEnterPredicate]="noDropPredicate">
+        <div class="col-2 offset-2 border border-secondary-subtle rounded-1 overflow-hidden position-fixed" cdkDropList [cdkDropListEnterPredicate]="noDropPredicate" [hidden]="isRulesView">
             @if (selectedViewModel) {
                 <div *ngFor="let controlType of ControlTypes.concat('ComplexType')" class="row mt-3 drag" cdkDrag [cdkDragData]="controlType">
                     <div class="col-2 toolbox-{{controlType}}"><fa-icon *ngIf="getToolboxIcon(controlType)" [icon]="getToolboxIcon(controlType)!"></fa-icon></div>
@@ -50,7 +58,12 @@
                 </div>
             }
         </div>
-        <div class="col-5 offset-4 border border-secondary-subtle rounded-1">
+        <div class="col-10 offset-2 rules-pane" *ngIf="selectedProject && canEditRules" [hidden]="!isRulesView">
+            @defer (when isRulesView) {
+                <app-rules-designer #rulesDesigner [projectId]="selectedProject.id" [viewModelName]="selectedViewModel!.name" [reloadToken]="rulesVersion"></app-rules-designer>
+            }
+        </div>
+        <div class="col-5 offset-4 border border-secondary-subtle rounded-1" [hidden]="isRulesView">
             <div class="form-group mt-4" *ngIf="selectedViewModel">
                 <input type="text" class="form-control" [(ngModel)]="selectedViewModel.title" (focus)="elementfocused($event.currentTarget)" />
             </div>
@@ -120,7 +133,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-3 border border-secondary-subtle rounded-1 position-fixed end-0">
+        <div class="col-3 border border-secondary-subtle rounded-1 position-fixed end-0" [hidden]="isRulesView">
             <form #selectedFieldForm="ngForm" class="pt-4 pb-4" *ngIf="selectedField">
                 <div class="form-group mt-3">
                     <label>Property name</label>

@@ -1,5 +1,5 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { FormDesignerComponent } from './form-designer.component';
 import { DesignerService, Project } from '../designer.service';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +13,7 @@ describe('FormDesignerComponent', () => {
   const mockViewModels = ['ViewModel1', 'ViewModel2'];
 
   beforeEach(async () => {
-    mockDesignerService = jasmine.createSpyObj('DesignerService', ['getProjects', 'getViewModels', 'getViewModel', 'saveViewModel']);
+    mockDesignerService = jasmine.createSpyObj('DesignerService', ['getProjects', 'getViewModels', 'getViewModel', 'saveViewModel', 'getRuleReferences']);
     mockDesignerService.getProjects.and.returnValue(of(mockProjects));
     mockDesignerService.getViewModels.and.returnValue(of(mockViewModels));
 
@@ -104,5 +104,28 @@ describe('FormDesignerComponent', () => {
     component.saveViewModel();
 
     expect(mockDesignerService.saveViewModel).toHaveBeenCalledWith(mockViewModel);
+  });
+
+  it('should reload the rule references after saving only the rules', () => {
+    const mockViewModel = { projectId: 1, name: 'ViewModel1', title: '', fields: [], operations: [] };
+    const saved = new Subject<void>();
+    component.selectedProject = { id: 1, name: 'Project' };
+    component.selectedViewModel = mockViewModel;
+    (component as any).savedViewModelSnapshot = JSON.stringify(mockViewModel);
+    component.rulesDesigner = { canDeactivate: () => of(true), hasChanges: true, canSave: true, save: () => saved };
+
+    mockDesignerService.getRuleReferences.and.returnValue(of(['ViewModel1.Name']));
+
+    spyOn(component, 'isSelectedFieldFormValid').and.returnValue(true);
+    spyOn(component, 'isSelectedFormOperationFormValid').and.returnValue(true);
+
+    component.saveViewModel();
+
+    expect(mockDesignerService.getRuleReferences).not.toHaveBeenCalled();
+
+    saved.next();
+
+    expect(mockDesignerService.getRuleReferences).toHaveBeenCalledWith(1, 'ViewModel1');
+    expect(component.ruleReferences).toEqual(['ViewModel1.Name']);
   });
 });

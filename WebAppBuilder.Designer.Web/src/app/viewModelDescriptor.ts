@@ -11,6 +11,7 @@ export interface ComplexModelDescriptor {
 
 export interface FieldDescriptor {
   name: string;
+  originalName?: string;
   type: FieldType;
   properties: FieldProperties;
   defaultLabel: string | null;
