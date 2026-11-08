@@ -1,10 +1,12 @@
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Http.Json;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using WebAppBuilder.Designer.API.MinimalAPI;
 using WebAppBuilder.Designer.Core;
+using WebAppBuilder.Designer.Core.UserManagement;
 
 namespace WebAppBuilder.Designer.API
 {
@@ -74,6 +76,11 @@ namespace WebAppBuilder.Designer.API
             });
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                scope.ServiceProvider.GetRequiredService<WebAppBuilderDesignerDbContext>().Database.Migrate();
+            }
 
             app.UseSwagger();
             app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "WebAppBuilder Designer API v1.0"));

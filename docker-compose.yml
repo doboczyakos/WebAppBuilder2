@@ -1,0 +1,46 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+    volumes:
+      - ../WebAppBuilder-DB/data:/var/opt/mssql/data
+      - ../WebAppBuilder-DB/log:/var/opt/mssql/log
+      - ../WebAppBuilder-DB/secrets:/var/opt/mssql/secrets
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" -b -o /dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: WebAppBuilder.Designer.API/Dockerfile
+    environment:
+      ConnectionStrings__WebAppBuilderDesignerDbContext: Server=db;Database=WebAppBuilderDesigner;User Id=sa;Password=${DB_PASSWORD};TrustServerCertificate=True
+      AuthenticationConfiguration__CertificatePath: /certs/jwt.pfx
+      AuthenticationConfiguration__CertificatePassword: ${JWT_CERTIFICATE_PASSWORD:-}
+      SourceCodeOperationsConfiguration__WorkingDirectory: /data/work
+    volumes:
+      - ./certs:/certs:ro
+      - work:/data/work
+    ports:
+      - "8081:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: WebAppBuilder.Designer.Web/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  work:

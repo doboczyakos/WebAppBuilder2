@@ -1,0 +1,11 @@
+.git
+.vs
+.env
+certs
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+**/appsettings.Development.json
+**/*.pfx

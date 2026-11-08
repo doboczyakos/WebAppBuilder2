@@ -314,3 +314,4 @@ GeneratedArtifacts
 *.orig
 *.bak
 
+.env
