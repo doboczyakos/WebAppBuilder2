@@ -1,0 +1,68 @@
+diff --git a/WebAppBuilder.AspNetCore.TestWeb/Views/Shared/_Layout.cshtml b/WebAppBuilder.AspNetCore.TestWeb/Views/Shared/_Layout.cshtml
+index 409deff..48feacf 100644
+--- a/WebAppBuilder.AspNetCore.TestWeb/Views/Shared/_Layout.cshtml
++++ b/WebAppBuilder.AspNetCore.TestWeb/Views/Shared/_Layout.cshtml
+@@ -48,9 +48,9 @@
+     <script src="~/lib/jquery-datetimepicker/jquery.datetimepicker.min.js"></script>
+     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+     <script src="~/lib/RuLeR/Enums.js" asp-append-version="true"></script>
+-    <script src="~/lib/ruler/RuLeR.js" asp-append-version="true"></script>
+-    <script src="~/lib/ruler/ModelUtils.js" asp-append-version="true"></script>
+-    <script src="~/lib/ruler/Validator.js" asp-append-version="true"></script>
++    <script src="~/lib/RuLeR/RuLeR.js" asp-append-version="true"></script>
++    <script src="~/lib/RuLeR/ModelUtils.js" asp-append-version="true"></script>
++    <script src="~/lib/RuLeR/Validator.js" asp-append-version="true"></script>
+     <script src="~/js/form.js" asp-append-version="true"></script>
+     <script src="~/js/site.js" asp-append-version="true"></script>
+     @await RenderSectionAsync("Scripts", required: false)
+diff --git a/WebAppBuilder.AspNetCore.TestWeb/WebAppBuilder.AspNetCore.TestWeb.csproj b/WebAppBuilder.AspNetCore.TestWeb/WebAppBuilder.AspNetCore.TestWeb.csproj
+index 50e02fc..adec912 100644
+--- a/WebAppBuilder.AspNetCore.TestWeb/WebAppBuilder.AspNetCore.TestWeb.csproj
++++ b/WebAppBuilder.AspNetCore.TestWeb/WebAppBuilder.AspNetCore.TestWeb.csproj
+@@ -11,17 +11,17 @@
+   </ItemGroup>
+ 
+   <ItemGroup>
+-    <Compile Update="Resource.Designer.cs">
+-      <DesignTime>True</DesignTime>
+-      <AutoGen>True</AutoGen>
+-      <DependentUpon>Resource.resx</DependentUpon>
+-    </Compile>
++    <Compile Remove="Resource.Designer.cs" />
+   </ItemGroup>
+ 
+   <ItemGroup>
+     <EmbeddedResource Update="Resource.resx">
+-      <Generator>PublicResXFileCodeGenerator</Generator>
+-      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
++      <Generator>MSBuild:Compile</Generator>
++      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
++      <StronglyTypedNamespace>WebAppBuilder.AspNetCore.TestWeb</StronglyTypedNamespace>
++      <StronglyTypedClassName>Resource</StronglyTypedClassName>
++      <StronglyTypedFileName>$(IntermediateOutputPath)Resource.Designer.cs</StronglyTypedFileName>
++      <PublicClass>true</PublicClass>
+     </EmbeddedResource>
+   </ItemGroup>
+ 
+@@ -33,8 +33,4 @@
+     <PackageReference Include="AutoFixture" Version="5.0.0-preview0011" />
+   </ItemGroup>
+ 
+-  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+-    <Exec Command="&quot;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\ResGen.exe&quot; Resource.resx /str:C#,WebAppBuilder.AspNetCore.TestWeb,,Resource.Designer.cs /publicClass" />
+-  </Target>
+-
+ </Project>
+diff --git a/nuget.config b/nuget.config
+index 01a1556..76a05ae 100644
+--- a/nuget.config
++++ b/nuget.config
+@@ -1,4 +1,6 @@
+ ﻿<?xml version="1.0" encoding="utf-8"?>
+ <configuration>
+-    <add key="Own Packages" value=".\Packages" />
++    <packageSources>
++        <add key="Own Packages" value="Packages" />
++    </packageSources>
+ </configuration>
+\ No newline at end of file

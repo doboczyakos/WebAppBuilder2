@@ -1,0 +1,83 @@
+name: webappbuilder-tryout
+
+services:
+  init:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    command: bash /tryout/init.sh
+    volumes:
+      - .:/tryout:ro
+      - data:/data
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?}
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1"
+      interval: 5s
+      start_period: 5m
+
+  api:
+    build:
+      context: ..
+      dockerfile: WebAppBuilder.Designer.API/Dockerfile
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__WebAppBuilderDesignerDbContext: Server=sqlserver;Database=WebAppBuilderDesigner;User Id=sa;Password=${MSSQL_SA_PASSWORD:?};TrustServerCertificate=True
+      AuthenticationConfiguration__CertificatePath: /data/certs/jwt.pfx
+      AuthenticationConfiguration__CertificatePassword: ""
+      SourceCodeOperationsConfiguration__WorkingDirectory: /data/work
+    volumes:
+      - data:/data
+
+  seed:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    command: bash /tryout/seed.sh
+    depends_on:
+      - api
+    environment:
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:?}
+    volumes:
+      - .:/tryout:ro
+
+  demo:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    command: bash /tryout/run-demo.sh
+    init: true
+    working_dir: /demo
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8081
+      Logging__LogLevel__Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor: None
+    ports:
+      - "127.0.0.1:8081:8081"
+    healthcheck:
+      test: curl --fail --silent --output /dev/null http://localhost:8081
+      interval: 5s
+      start_period: 10m
+    volumes:
+      - .:/tryout:ro
+      - data:/data:ro
+
+  web:
+    build:
+      context: ..
+      dockerfile: WebAppBuilder.Designer.Web/Dockerfile
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      demo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  data:
